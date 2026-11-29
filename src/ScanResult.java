@@ -53,5 +53,8 @@ public class ScanResult {
         if (executionTimeMs <= 0) return 0.0;
         return (totalLogsProcessed * 1000.0) / executionTimeMs;
     }
-   
+    @Override
+    public String toString() {
+        return "ScanResult{processed=" + totalLogsProcessed + ", threats=" + threatsDetectedCount + ", timeMs=" + executionTimeMs + "}";
+    }
 }
