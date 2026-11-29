@@ -49,5 +49,9 @@ public class ScanResult {
     public List<ThreatAlert> getAlerts() {
         return new ArrayList<>(alerts);
     }
-    
+    public double getThroughputLogsPerSec() {
+        if (executionTimeMs <= 0) return 0.0;
+        return (totalLogsProcessed * 1000.0) / executionTimeMs;
+    }
+   
 }
