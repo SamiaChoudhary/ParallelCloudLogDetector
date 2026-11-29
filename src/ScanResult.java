@@ -18,5 +18,8 @@ public class ScanResult {
     public void incrementTotalLogs() {
         this.totalLogsProcessed++;
     }
-  
+    public void incrementValidLogs() {
+        this.validLogsCount++;
+    }
+    
 }
