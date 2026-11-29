@@ -37,4 +37,8 @@ public class ScanResult {
     public long getValidLogsCount() {
         return validLogsCount;
     }
-   }
+    public long getMalformedLogsCount() {
+        return malformedLogsCount;
+    }
+   
+}
