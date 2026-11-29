@@ -46,5 +46,5 @@ public class ScanResult {
     public long getExecutionTimeMs() {
         return executionTimeMs;
     }
-    
+   
 }
