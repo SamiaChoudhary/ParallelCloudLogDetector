@@ -7,7 +7,13 @@ public class ScanResult {
     private long threatsDetectedCount;
     private long executionTimeMs;
     private final List<ThreatAlert> alerts;
-
     public ScanResult() {
+        this.totalLogsProcessed = 0;
+        this.validLogsCount = 0;
+        this.malformedLogsCount = 0;
+        this.threatsDetectedCount = 0;
+        this.executionTimeMs = 0;
+        this.alerts = new ArrayList<>();
     }
+    
 }
