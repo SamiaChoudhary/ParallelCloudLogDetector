@@ -28,5 +28,8 @@ public class ScanResult {
         this.alerts.add(alert);
         this.threatsDetectedCount++;
     }
-    
+    public void setExecutionTimeMs(long executionTimeMs) {
+        this.executionTimeMs = executionTimeMs;
+    }
+  
 }
