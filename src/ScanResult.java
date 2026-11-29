@@ -6,5 +6,6 @@ public class ScanResult {
     private long malformedLogsCount;
     private long threatsDetectedCount;
     private long executionTimeMs;
-   
+    private final List<ThreatAlert> alerts;
+
 }
