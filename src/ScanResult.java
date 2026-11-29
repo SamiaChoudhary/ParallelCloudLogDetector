@@ -21,5 +21,8 @@ public class ScanResult {
     public void incrementValidLogs() {
         this.validLogsCount++;
     }
+    public void incrementMalformedLogs() {
+        this.malformedLogsCount++;
+    }
     
 }
