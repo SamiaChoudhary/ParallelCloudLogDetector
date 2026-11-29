@@ -4,5 +4,5 @@ public class ScanResult {
     private long totalLogsProcessed;
     private long validLogsCount;
     private long malformedLogsCount;
-    
+   }
 }
