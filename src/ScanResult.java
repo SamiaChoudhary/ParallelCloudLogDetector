@@ -15,5 +15,8 @@ public class ScanResult {
         this.executionTimeMs = 0;
         this.alerts = new ArrayList<>();
     }
-    
+    public void incrementTotalLogs() {
+        this.totalLogsProcessed++;
+    }
+  
 }
