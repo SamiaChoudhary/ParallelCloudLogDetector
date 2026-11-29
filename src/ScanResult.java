@@ -46,5 +46,8 @@ public class ScanResult {
     public long getExecutionTimeMs() {
         return executionTimeMs;
     }
-   
+    public List<ThreatAlert> getAlerts() {
+        return new ArrayList<>(alerts);
+    }
+    
 }
