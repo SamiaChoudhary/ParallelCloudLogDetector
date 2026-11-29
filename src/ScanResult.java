@@ -40,5 +40,11 @@ public class ScanResult {
     public long getMalformedLogsCount() {
         return malformedLogsCount;
     }
-   
+    public long getThreatsDetectedCount() {
+        return threatsDetectedCount;
+    }
+    public long getExecutionTimeMs() {
+        return executionTimeMs;
+    }
+    
 }
