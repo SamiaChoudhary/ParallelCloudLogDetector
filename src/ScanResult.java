@@ -8,4 +8,6 @@ public class ScanResult {
     private long executionTimeMs;
     private final List<ThreatAlert> alerts;
 
+    public ScanResult() {
+    }
 }
