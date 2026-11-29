@@ -31,5 +31,8 @@ public class ScanResult {
     public void setExecutionTimeMs(long executionTimeMs) {
         this.executionTimeMs = executionTimeMs;
     }
-  
+    public long getTotalLogsProcessed() {
+        return totalLogsProcessed;
+    }
+    
 }
