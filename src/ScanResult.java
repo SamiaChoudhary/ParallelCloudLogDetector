@@ -34,5 +34,7 @@ public class ScanResult {
     public long getTotalLogsProcessed() {
         return totalLogsProcessed;
     }
-    
-}
+    public long getValidLogsCount() {
+        return validLogsCount;
+    }
+   }
