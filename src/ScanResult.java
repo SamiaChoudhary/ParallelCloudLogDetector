@@ -24,5 +24,9 @@ public class ScanResult {
     public void incrementMalformedLogs() {
         this.malformedLogsCount++;
     }
+    public synchronized void addAlert(ThreatAlert alert) {
+        this.alerts.add(alert);
+        this.threatsDetectedCount++;
+    }
     
 }
