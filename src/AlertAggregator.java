@@ -9,3 +9,4 @@ public class AlertAggregator {
     private final Map<String, Integer> alertsByIp = new ConcurrentHashMap<>();
 
     public void addAlert(String ip, String severity, List<String> rules) {
+        String formatted = String.format("[%s] IP=%s | Rules=%s", severity, ip, rules);
