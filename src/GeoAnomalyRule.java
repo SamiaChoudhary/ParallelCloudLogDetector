@@ -13,3 +13,5 @@ public class GeoAnomalyRule {
         long elapsed = entry.getTimestamp() - profile.getLastSeenTimestamp();
         return !lastCountry.equalsIgnoreCase(currentCountry) && elapsed < IMPOSSIBLE_TRAVEL_MS;
     }
+
+    public String getRuleName() {
