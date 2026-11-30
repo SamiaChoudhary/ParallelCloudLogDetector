@@ -43,5 +43,8 @@ public class SystemConfig {
             this.workerThreadCount = workerThreadCount;
         }
     }
-   
+    public int getQueueCapacity() {
+        return queueCapacity;
+    }
+    
 }
