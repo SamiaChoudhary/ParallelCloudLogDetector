@@ -15,4 +15,5 @@ public class SubnetWhitelist {
     }
     public void addSubnetPrefix(String prefix) {
         if (prefix != null && !prefix.trim().isEmpty()) {
-           
+            whitelistedPrefixes.add(prefix.trim());
+       
