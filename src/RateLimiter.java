@@ -2,3 +2,4 @@ import java.util.concurrent.ConcurrentHashMap;
 import java.util.Map;
 
 public class RateLimiter {
+    private final int maxRequestsPerWindow;
