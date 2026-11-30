@@ -13,5 +13,7 @@ public class SystemConfig {
         this.jsonReportPath = "threat_summary.json";
         this.workerThreadCount = Runtime.getRuntime().availableProcessors();
         this.queueCapacity = 10000;
-            }
+        this.batchSize = 1000;
+        
+    }
 }
