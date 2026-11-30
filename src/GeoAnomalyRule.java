@@ -4,3 +4,4 @@ public class GeoAnomalyRule {
     public boolean evaluate(LogEntry entry, IpProfile profile) {
         if (entry == null || profile == null) {
             return false;
+        }
