@@ -29,5 +29,7 @@ public class SystemConfig {
     public void setAlertOutputPath(String alertOutputPath) {
         this.alertOutputPath = alertOutputPath;
     }
-   
-}
+    public String getJsonReportPath() {
+        return jsonReportPath;
+    }
+   }
