@@ -4,4 +4,5 @@ public class SubnetWhitelist {
     private final Set<String> whitelistedPrefixes;
     private final Set<String> exactWhitelistedIps;
     public SubnetWhitelist() {
+        this.whitelistedPrefixes = new HashSet<>();
         
