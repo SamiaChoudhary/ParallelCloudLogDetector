@@ -8,3 +8,6 @@ public class SeverityCalculator {
                 case "BRUTE_FORCE_DETECTION":
                     baseScore += 35;
                     break;
+                case "CREDENTIAL_STUFFING":
+                    baseScore += 40;
+                    break;
