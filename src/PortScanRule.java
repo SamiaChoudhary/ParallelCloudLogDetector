@@ -11,3 +11,4 @@ public class PortScanRule {
     public String getRuleName() {
         return "PORT_SCAN_DETECTION";
     }
+}
