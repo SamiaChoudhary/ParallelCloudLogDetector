@@ -23,3 +23,4 @@ public class AIThreatWorker implements Callable<String> {
         List<String> triggered = new ArrayList<>();
         if (bruteForceRule.evaluate(entry, profile)) triggered.add(bruteForceRule.getRuleName());
         if (stuffingRule.evaluate(entry, profile)) triggered.add(stuffingRule.getRuleName());
+        if (portScanRule.evaluate(entry, profile)) triggered.add(portScanRule.getRuleName());
