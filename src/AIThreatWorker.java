@@ -35,3 +35,5 @@ public class AIThreatWorker implements Callable<String> {
         }
         return "CLEAN";
     }
+
+    private double computeAnomalyConfidence() {
