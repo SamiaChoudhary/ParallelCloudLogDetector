@@ -33,3 +33,4 @@ public class AIThreatWorker implements Callable<String> {
             aggregator.addAlert(entry.getIpAddress(), level, triggered);
             return level;
         }
+        return "CLEAN";
