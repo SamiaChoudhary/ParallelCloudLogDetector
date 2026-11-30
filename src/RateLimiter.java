@@ -4,3 +4,4 @@ import java.util.Map;
 public class RateLimiter {
     private final int maxRequestsPerWindow;
     private final long windowMs;
+    private final Map<String, Integer> requestCounts = new ConcurrentHashMap<>();
