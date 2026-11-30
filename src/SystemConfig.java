@@ -9,5 +9,7 @@ public class SystemConfig {
     private boolean enableAutoBlock;
     public SystemConfig() {
         this.inputFilePath = "cloud_logs.csv";
+        this.alertOutputPath = "detected_threats.csv";
+        
     }
 }
