@@ -13,4 +13,5 @@ public final class ThresholdConstants {
     public static final int MIN_VALID_FAILED_ATTEMPTS = 0;
     public static boolean isBruteForceAttempts(int failedAttempts) {
         return failedAttempts >= BRUTE_FORCE_MIN_FAILED_ATTEMPTS;
-   
+    }
+    
