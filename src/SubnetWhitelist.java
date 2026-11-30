@@ -27,4 +27,12 @@ public class SubnetWhitelist {
         exactWhitelistedIps.remove(ip);
     }
     public boolean isWhitelisted(String ip) {
-       
+        if (ip == null) return false;
+        if (exactWhitelistedIps.contains(ip)) return true;
+        for (String prefix : whitelistedPrefixes) {
+            if (ip.startsWith(prefix)) return true;
+        }
+        return false;
+    }
+
+    
