@@ -23,3 +23,4 @@ public class RateLimiter {
         requestCounts.put(ip, count);
         return count > maxRequestsPerWindow;
     }
+}
