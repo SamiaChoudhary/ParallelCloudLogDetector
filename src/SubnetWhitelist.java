@@ -24,4 +24,6 @@ public class SubnetWhitelist {
         }
     }
     public void removeExactIp(String ip) {
-        
+        exactWhitelistedIps.remove(ip);
+    }
+   
