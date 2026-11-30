@@ -6,4 +6,6 @@ public class SystemConfig {
     private int queueCapacity;
     private int batchSize;
     private boolean enableConsoleDashboard;
-    }
+    private boolean enableAutoBlock;
+   
+}
