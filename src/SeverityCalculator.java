@@ -4,3 +4,7 @@ public class SeverityCalculator {
     public int calculateScore(List<String> triggeredRules, double aiConfidence) {
         int baseScore = 0;
         for (String rule : triggeredRules) {
+            switch (rule) {
+                case "BRUTE_FORCE_DETECTION":
+                    baseScore += 35;
+                    break;
