@@ -11,3 +11,5 @@ public class RateLimiter {
         this.maxRequestsPerWindow = maxRequestsPerWindow;
         this.windowMs = windowMs;
     }
+
+    public synchronized boolean isRateExceeded(String ip, long currentTimestamp) {
