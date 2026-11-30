@@ -34,3 +34,4 @@ public class AIThreatWorker implements Callable<String> {
             return level;
         }
         return "CLEAN";
+    }
