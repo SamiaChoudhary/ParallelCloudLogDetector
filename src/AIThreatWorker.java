@@ -32,3 +32,4 @@ public class AIThreatWorker implements Callable<String> {
             String level = severityCalculator.getSeverityLevel(score);
             aggregator.addAlert(entry.getIpAddress(), level, triggered);
             return level;
+        }
