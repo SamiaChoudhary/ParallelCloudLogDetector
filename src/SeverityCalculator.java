@@ -31,3 +31,4 @@ public class SeverityCalculator {
         if (score >= 30) return "MEDIUM";
         return "LOW";
     }
+}
