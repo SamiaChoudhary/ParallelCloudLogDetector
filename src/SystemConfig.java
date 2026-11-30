@@ -55,6 +55,9 @@ public class SystemConfig {
         return batchSize;
     }
     public void setBatchSize(int batchSize) {
-     
+        if (batchSize > 0) {
+            this.batchSize = batchSize;
+        }
     }
+    
 }
