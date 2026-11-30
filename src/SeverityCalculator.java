@@ -22,3 +22,4 @@ public class SeverityCalculator {
             }
         }
         int aiBonus = (int) (aiConfidence * 30);
+        return Math.min(100, baseScore + aiBonus);
