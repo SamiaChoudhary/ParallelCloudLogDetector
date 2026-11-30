@@ -22,3 +22,4 @@ public class AIThreatWorker implements Callable<String> {
     public String call() {
         List<String> triggered = new ArrayList<>();
         if (bruteForceRule.evaluate(entry, profile)) triggered.add(bruteForceRule.getRuleName());
+        if (stuffingRule.evaluate(entry, profile)) triggered.add(stuffingRule.getRuleName());
