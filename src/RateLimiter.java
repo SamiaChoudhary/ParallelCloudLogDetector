@@ -6,3 +6,5 @@ public class RateLimiter {
     private final long windowMs;
     private final Map<String, Integer> requestCounts = new ConcurrentHashMap<>();
     private final Map<String, Long> windowStarts = new ConcurrentHashMap<>();
+
+    public RateLimiter(int maxRequestsPerWindow, long windowMs) {
