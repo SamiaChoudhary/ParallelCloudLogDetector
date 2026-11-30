@@ -7,5 +7,7 @@ public class SystemConfig {
     private int batchSize;
     private boolean enableConsoleDashboard;
     private boolean enableAutoBlock;
-   
+    public SystemConfig() {
+        
+    }
 }
