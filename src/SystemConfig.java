@@ -12,5 +12,6 @@ public class SystemConfig {
         this.alertOutputPath = "detected_threats.csv";
         this.jsonReportPath = "threat_summary.json";
         this.workerThreadCount = Runtime.getRuntime().availableProcessors();
+        this.queueCapacity = 10000;
             }
 }
