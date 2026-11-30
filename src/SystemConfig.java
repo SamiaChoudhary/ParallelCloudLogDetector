@@ -8,6 +8,6 @@ public class SystemConfig {
     private boolean enableConsoleDashboard;
     private boolean enableAutoBlock;
     public SystemConfig() {
-        
+        this.inputFilePath = "cloud_logs.csv";
     }
 }
