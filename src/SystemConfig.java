@@ -54,4 +54,7 @@ public class SystemConfig {
     public int getBatchSize() {
         return batchSize;
     }
+    public void setBatchSize(int batchSize) {
+     
     }
+}
