@@ -17,5 +17,8 @@ public class SystemConfig {
         this.enableConsoleDashboard = true;
         this.enableAutoBlock = false;
     }
-    
+    public String getInputFilePath() {
+        return inputFilePath;
+    }
+   
 }
