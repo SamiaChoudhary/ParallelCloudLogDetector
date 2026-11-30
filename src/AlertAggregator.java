@@ -24,3 +24,4 @@ public class AlertAggregator {
 
     public int getTotalAlertCount() {
         return allAlerts.size();
+    }
