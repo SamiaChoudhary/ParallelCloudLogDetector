@@ -1,0 +1,29 @@
+/**
+ * Detects credential stuffing attacks based on unique username and failed attempt thresholds.
+ */
+public class CredentialStuffingRule {
+    private static final String RULE_NAME = "CREDENTIAL_STUFFING";
+    private static final int UNIQUE_USER_THRESHOLD = 15;
+
+    /**
+     * Evaluates whether the given log entry and IP profile indicate credential stuffing.
+     */
+    public boolean evaluate(LogEntry entry, IpProfile profile) {
+        if (entry == null || profile == null) {
+            return false;
+        }
+        return hasEnoughUniqueUsers(profile) && hasEnoughFailedAttempts(profile);
+    }
+
+    private boolean hasEnoughUniqueUsers(IpProfile profile) {
+        return profile.getUniqueUsernamesAttempted() >= UNIQUE_USER_THRESHOLD;
+    }
+
+    private boolean hasEnoughFailedAttempts(IpProfile profile) {
+        return profile.getFailedAttempts() >= UNIQUE_USER_THRESHOLD;
+    }
+
+    public String getRuleName() {
+        return RULE_NAME;
+    }
+}
