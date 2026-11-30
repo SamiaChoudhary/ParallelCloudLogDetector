@@ -2,3 +2,4 @@ public class GeoAnomalyRule {
     private static final long IMPOSSIBLE_TRAVEL_MS = 300000; // 5 minutes
 
     public boolean evaluate(LogEntry entry, IpProfile profile) {
+        if (entry == null || profile == null) {
