@@ -26,3 +26,4 @@ public class SeverityCalculator {
     }
 
     public String getSeverityLevel(int score) {
+        if (score >= 80) return "CRITICAL";
