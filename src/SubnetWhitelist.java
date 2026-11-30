@@ -7,4 +7,5 @@ public class SubnetWhitelist {
         this.whitelistedPrefixes = new HashSet<>();
         this.exactWhitelistedIps = new HashSet<>();
         loadDefaultTrustedSubnets();
-   
+    }
+    
