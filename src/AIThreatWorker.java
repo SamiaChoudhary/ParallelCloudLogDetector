@@ -5,3 +5,4 @@ import java.util.concurrent.Callable;
 public class AIThreatWorker implements Callable<String> {
     private final LogEntry entry;
     private final IpProfile profile;
+    private final BruteForceRule bruteForceRule = new BruteForceRule();
