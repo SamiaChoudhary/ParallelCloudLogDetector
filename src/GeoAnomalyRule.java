@@ -14,7 +14,6 @@ public class GeoAnomalyRule {
         return !lastCountry.equalsIgnoreCase(currentCountry) && elapsed < IMPOSSIBLE_TRAVEL_MS;
     }
 
-
     public String getRuleName() {
         return "GEO_IMPOSSIBLE_TRAVEL";
     }
