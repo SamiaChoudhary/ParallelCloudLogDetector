@@ -39,5 +39,9 @@ public class SystemConfig {
         return workerThreadCount;
     }
     public void setWorkerThreadCount(int workerThreadCount) {
+        if (workerThreadCount > 0) {
+            this.workerThreadCount = workerThreadCount;
+        }
     }
+   
 }
