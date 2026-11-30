@@ -13,4 +13,5 @@ public class SubnetWhitelist {
         whitelistedPrefixes.add("10.10.0.");
         exactWhitelistedIps.add("192.168.0.1");
     }
-   
+    public void addSubnetPrefix(String prefix) {
+      
