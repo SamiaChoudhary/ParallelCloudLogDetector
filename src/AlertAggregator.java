@@ -3,3 +3,6 @@ import java.util.Collections;
 import java.util.List;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
+
+public class AlertAggregator {
+    private final List<String> allAlerts = Collections.synchronizedList(new ArrayList<>());
