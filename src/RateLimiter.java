@@ -19,3 +19,4 @@ public class RateLimiter {
             requestCounts.put(ip, 1);
             return false;
         }
+        int count = requestCounts.getOrDefault(ip, 0) + 1;
