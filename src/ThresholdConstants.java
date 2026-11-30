@@ -1,7 +1,8 @@
 public final class ThresholdConstants {
-    private ThresholdConstants() {}
+    private ThresholdConstants() {
     public static final int BRUTE_FORCE_MIN_FAILED_ATTEMPTS = 10;
     public static final int BRUTE_FORCE_CRITICAL_ATTEMPTS = 25;
     public static final int BRUTE_FORCE_MAX_INTERVAL_MS = 100;
+    public static final int BURST_ATTACK_INTERVAL_MS = 30;
     
 }
