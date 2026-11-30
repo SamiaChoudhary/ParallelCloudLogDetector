@@ -24,3 +24,6 @@ public class AIThreatWorker implements Callable<String> {
         if (bruteForceRule.evaluate(entry, profile)) triggered.add(bruteForceRule.getRuleName());
         if (stuffingRule.evaluate(entry, profile)) triggered.add(stuffingRule.getRuleName());
         if (portScanRule.evaluate(entry, profile)) triggered.add(portScanRule.getRuleName());
+        if (geoRule.evaluate(entry, profile)) triggered.add(geoRule.getRuleName());
+
+        double aiConfidence = computeAnomalyConfidence();
