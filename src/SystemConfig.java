@@ -47,6 +47,9 @@ public class SystemConfig {
         return queueCapacity;
     }
     public void setQueueCapacity(int queueCapacity) {
-        
+        if (queueCapacity >= 100) {
+            this.queueCapacity = queueCapacity;
+        }
     }
+    
 }
