@@ -11,3 +11,5 @@ public class AIThreatWorker implements Callable<String> {
     private final GeoAnomalyRule geoRule = new GeoAnomalyRule();
     private final SeverityCalculator severityCalculator = new SeverityCalculator();
     private final AlertAggregator aggregator;
+
+    public AIThreatWorker(LogEntry entry, IpProfile profile, AlertAggregator aggregator) {
