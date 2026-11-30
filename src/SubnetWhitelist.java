@@ -12,4 +12,5 @@ public class SubnetWhitelist {
         whitelistedPrefixes.add("127.0.0.");
         whitelistedPrefixes.add("10.10.0.");
         exactWhitelistedIps.add("192.168.0.1");
+    }
    
