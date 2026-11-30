@@ -10,3 +10,4 @@ public class AIThreatWorker implements Callable<String> {
     private final PortScanRule portScanRule = new PortScanRule();
     private final GeoAnomalyRule geoRule = new GeoAnomalyRule();
     private final SeverityCalculator severityCalculator = new SeverityCalculator();
+    private final AlertAggregator aggregator;
