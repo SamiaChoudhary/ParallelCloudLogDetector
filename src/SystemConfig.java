@@ -59,5 +59,8 @@ public class SystemConfig {
             this.batchSize = batchSize;
         }
     }
+    public boolean isEnableConsoleDashboard() {
+        return enableConsoleDashboard;
+    }
     
 }
