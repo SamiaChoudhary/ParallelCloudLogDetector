@@ -10,3 +10,4 @@ public class GeoAnomalyRule {
         if (lastCountry == null || currentCountry == null) {
             return false;
         }
+        long elapsed = entry.getTimestamp() - profile.getLastSeenTimestamp();
