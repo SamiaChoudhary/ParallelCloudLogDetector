@@ -5,3 +5,4 @@ public class PortScanRule {
         if (entry == null || profile == null) {
             return false;
         }
+        return profile.getUniquePortsAccessed() >= PORT_SCAN_THRESHOLD;
