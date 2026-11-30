@@ -8,3 +8,4 @@ public class AIThreatWorker implements Callable<String> {
     private final BruteForceRule bruteForceRule = new BruteForceRule();
     private final CredentialStuffingRule stuffingRule = new CredentialStuffingRule();
     private final PortScanRule portScanRule = new PortScanRule();
+    private final GeoAnomalyRule geoRule = new GeoAnomalyRule();
