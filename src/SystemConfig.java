@@ -15,6 +15,7 @@ public class SystemConfig {
         this.queueCapacity = 10000;
         this.batchSize = 1000;
         this.enableConsoleDashboard = true;
-        
+        this.enableAutoBlock = false;
     }
+    
 }
