@@ -6,6 +6,7 @@ public final class ThresholdConstants {
     public static final int BURST_ATTACK_INTERVAL_MS = 30;
     public static final int PORT_SCAN_MIN_CONNECTIONS = 15;
     public static final double HIGH_RISK_SCORE_THRESHOLD = 75.0;
+    public static final double CRITICAL_RISK_SCORE_THRESHOLD = 90.0;
     
     }
 }
