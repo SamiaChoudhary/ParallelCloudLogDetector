@@ -62,5 +62,8 @@ public class SystemConfig {
     public boolean isEnableConsoleDashboard() {
         return enableConsoleDashboard;
     }
+    public void setEnableConsoleDashboard(boolean enableConsoleDashboard) {
+        this.enableConsoleDashboard = enableConsoleDashboard;
+    }
     
 }
