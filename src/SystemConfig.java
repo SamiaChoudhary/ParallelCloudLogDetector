@@ -3,5 +3,6 @@ public class SystemConfig {
     private String alertOutputPath;
     private String jsonReportPath;
     private int workerThreadCount;
-    
+    private int queueCapacity;
+   
 }
