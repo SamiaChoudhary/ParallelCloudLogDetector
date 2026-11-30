@@ -14,3 +14,6 @@ public class SeverityCalculator {
                 case "PORT_SCAN_DETECTION":
                     baseScore += 25;
                     break;
+                case "GEO_IMPOSSIBLE_TRAVEL":
+                    baseScore += 30;
+                    break;
