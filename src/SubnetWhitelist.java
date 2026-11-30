@@ -18,4 +18,5 @@ public class SubnetWhitelist {
             whitelistedPrefixes.add(prefix.trim());
         }
     }
-  
+    public void addExactIp(String ip) {
+        
