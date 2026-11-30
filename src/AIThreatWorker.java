@@ -29,3 +29,4 @@ public class AIThreatWorker implements Callable<String> {
         double aiConfidence = computeAnomalyConfidence();
         if (!triggered.isEmpty() || aiConfidence >= 0.75) {
             int score = severityCalculator.calculateScore(triggered, aiConfidence);
+            String level = severityCalculator.getSeverityLevel(score);
