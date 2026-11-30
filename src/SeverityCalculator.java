@@ -19,3 +19,5 @@ public class SeverityCalculator {
                     break;
                 default:
                     baseScore += 15;
+            }
+        }
