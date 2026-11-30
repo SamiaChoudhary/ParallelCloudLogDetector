@@ -16,3 +16,4 @@ public class AIThreatWorker implements Callable<String> {
         this.entry = entry;
         this.profile = profile;
         this.aggregator = aggregator;
+    }
