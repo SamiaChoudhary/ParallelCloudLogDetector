@@ -41,3 +41,4 @@ public class AIThreatWorker implements Callable<String> {
         double failRatio = (double) profile.getFailedAttempts() / total;
         return Math.min(1.0, failRatio * 1.2);
     }
+}
