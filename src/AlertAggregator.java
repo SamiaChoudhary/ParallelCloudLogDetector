@@ -15,3 +15,4 @@ public class AlertAggregator {
     }
 
     public List<String> getAllAlerts() {
+        return new ArrayList<>(allAlerts);
