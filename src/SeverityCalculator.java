@@ -11,3 +11,6 @@ public class SeverityCalculator {
                 case "CREDENTIAL_STUFFING":
                     baseScore += 40;
                     break;
+                case "PORT_SCAN_DETECTION":
+                    baseScore += 25;
+                    break;
