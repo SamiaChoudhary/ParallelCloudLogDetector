@@ -16,3 +16,4 @@ public class RateLimiter {
         long start = windowStarts.getOrDefault(ip, currentTimestamp);
         if (currentTimestamp - start > windowMs) {
             windowStarts.put(ip, currentTimestamp);
+            requestCounts.put(ip, 1);
