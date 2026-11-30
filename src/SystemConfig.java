@@ -65,5 +65,8 @@ public class SystemConfig {
     public void setEnableConsoleDashboard(boolean enableConsoleDashboard) {
         this.enableConsoleDashboard = enableConsoleDashboard;
     }
-    
+    public boolean isEnableAutoBlock() {
+        return enableAutoBlock;
+    }
+   
 }
