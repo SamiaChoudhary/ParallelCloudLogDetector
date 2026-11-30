@@ -8,5 +8,6 @@ public final class ThresholdConstants {
     public static final double HIGH_RISK_SCORE_THRESHOLD = 75.0;
     public static final double CRITICAL_RISK_SCORE_THRESHOLD = 90.0;
     public static final double BASE_FAILED_ATTEMPT_WEIGHT = 2.5;
-   
+    public static final double SPEED_ANOMALY_WEIGHT = 35.0;
+    
 }
