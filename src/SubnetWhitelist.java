@@ -37,4 +37,5 @@ public class SubnetWhitelist {
 
     public int getTotalWhitelistedRules() {
         return whitelistedPrefixes.size() + exactWhitelistedIps.size();
- 
+    }
+}
