@@ -21,3 +21,4 @@ public class AIThreatWorker implements Callable<String> {
     @Override
     public String call() {
         List<String> triggered = new ArrayList<>();
+        if (bruteForceRule.evaluate(entry, profile)) triggered.add(bruteForceRule.getRuleName());
