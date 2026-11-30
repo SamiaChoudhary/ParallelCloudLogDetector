@@ -17,3 +17,4 @@ public class GeoAnomalyRule {
     public String getRuleName() {
         return "GEO_IMPOSSIBLE_TRAVEL";
     }
+}
