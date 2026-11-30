@@ -46,5 +46,7 @@ public class SystemConfig {
     public int getQueueCapacity() {
         return queueCapacity;
     }
-    
+    public void setQueueCapacity(int queueCapacity) {
+        
+    }
 }
