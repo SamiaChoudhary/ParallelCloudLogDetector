@@ -17,3 +17,5 @@ public class AIThreatWorker implements Callable<String> {
         this.profile = profile;
         this.aggregator = aggregator;
     }
+
+    @Override
