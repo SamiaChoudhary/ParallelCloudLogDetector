@@ -10,6 +10,7 @@ public class SystemConfig {
     public SystemConfig() {
         this.inputFilePath = "cloud_logs.csv";
         this.alertOutputPath = "detected_threats.csv";
+        this.jsonReportPath = "threat_summary.json";
         
     }
 }
