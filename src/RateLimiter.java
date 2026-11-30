@@ -10,3 +10,4 @@ public class RateLimiter {
     public RateLimiter(int maxRequestsPerWindow, long windowMs) {
         this.maxRequestsPerWindow = maxRequestsPerWindow;
         this.windowMs = windowMs;
+    }
