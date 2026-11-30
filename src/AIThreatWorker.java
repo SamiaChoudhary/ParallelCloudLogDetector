@@ -37,3 +37,4 @@ public class AIThreatWorker implements Callable<String> {
     }
 
     private double computeAnomalyConfidence() {
+        int total = Math.max(1, profile.getTotalRequests());
