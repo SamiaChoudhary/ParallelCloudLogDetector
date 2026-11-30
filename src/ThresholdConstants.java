@@ -15,4 +15,5 @@ public final class ThresholdConstants {
         return failedAttempts >= BRUTE_FORCE_MIN_FAILED_ATTEMPTS;
     }
     public static boolean isRapidInterval(int intervalMs) {
-       
+        return intervalMs >= 0 && intervalMs <= BRUTE_FORCE_MAX_INTERVAL_MS;
+  
