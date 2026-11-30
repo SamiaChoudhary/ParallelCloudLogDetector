@@ -18,3 +18,4 @@ public class RateLimiter {
             windowStarts.put(ip, currentTimestamp);
             requestCounts.put(ip, 1);
             return false;
+        }
