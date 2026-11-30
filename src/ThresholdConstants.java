@@ -18,4 +18,5 @@ public final class ThresholdConstants {
         return intervalMs >= 0 && intervalMs <= BRUTE_FORCE_MAX_INTERVAL_MS;
     }
     public static boolean isBurstSpeed(int intervalMs) {
-      
+        return intervalMs >= 0 && intervalMs <= BURST_ATTACK_INTERVAL_MS;
+   
