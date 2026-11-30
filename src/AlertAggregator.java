@@ -6,3 +6,4 @@ import java.util.concurrent.ConcurrentHashMap;
 
 public class AlertAggregator {
     private final List<String> allAlerts = Collections.synchronizedList(new ArrayList<>());
+    private final Map<String, Integer> alertsByIp = new ConcurrentHashMap<>();
