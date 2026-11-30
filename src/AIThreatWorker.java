@@ -19,3 +19,4 @@ public class AIThreatWorker implements Callable<String> {
     }
 
     @Override
+    public String call() {
