@@ -21,3 +21,4 @@ public class SeverityCalculator {
                     baseScore += 15;
             }
         }
+        int aiBonus = (int) (aiConfidence * 30);
