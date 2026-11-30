@@ -13,3 +13,4 @@ public class RateLimiter {
     }
 
     public synchronized boolean isRateExceeded(String ip, long currentTimestamp) {
+        long start = windowStarts.getOrDefault(ip, currentTimestamp);
