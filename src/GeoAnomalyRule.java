@@ -6,3 +6,4 @@ public class GeoAnomalyRule {
             return false;
         }
         String lastCountry = profile.getLastKnownCountry();
+        String currentCountry = entry.getCountry();
