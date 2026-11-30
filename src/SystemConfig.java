@@ -26,5 +26,8 @@ public class SystemConfig {
     public String getAlertOutputPath() {
         return alertOutputPath;
     }
-    
+    public void setAlertOutputPath(String alertOutputPath) {
+        this.alertOutputPath = alertOutputPath;
+    }
+   
 }
