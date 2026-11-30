@@ -10,4 +10,5 @@ public class SubnetWhitelist {
     }
     private void loadDefaultTrustedSubnets() {
         whitelistedPrefixes.add("127.0.0.");
-        
+        whitelistedPrefixes.add("10.10.0.");
+       
