@@ -13,3 +13,4 @@ public class AIThreatWorker implements Callable<String> {
     private final AlertAggregator aggregator;
 
     public AIThreatWorker(LogEntry entry, IpProfile profile, AlertAggregator aggregator) {
+        this.entry = entry;
