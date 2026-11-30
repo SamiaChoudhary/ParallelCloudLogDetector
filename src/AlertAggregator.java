@@ -21,3 +21,5 @@ public class AlertAggregator {
     public Map<String, Integer> getAlertsByIp() {
         return alertsByIp;
     }
+
+    public int getTotalAlertCount() {
