@@ -32,4 +32,8 @@ public class SystemConfig {
     public String getJsonReportPath() {
         return jsonReportPath;
     }
-   }
+    public void setJsonReportPath(String jsonReportPath) {
+        this.jsonReportPath = jsonReportPath;
+    }
+    
+}
