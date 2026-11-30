@@ -6,3 +6,8 @@ public class PortScanRule {
             return false;
         }
         return profile.getUniquePortsAccessed() >= PORT_SCAN_THRESHOLD;
+    }
+
+    public String getRuleName() {
+        return "PORT_SCAN_DETECTION";
+    }
