@@ -38,5 +38,6 @@ public class SystemConfig {
     public int getWorkerThreadCount() {
         return workerThreadCount;
     }
-    
+    public void setWorkerThreadCount(int workerThreadCount) {
+    }
 }
