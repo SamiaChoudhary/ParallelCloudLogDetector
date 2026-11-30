@@ -21,4 +21,6 @@ public class SubnetWhitelist {
     public void addExactIp(String ip) {
         if (ip != null && !ip.trim().isEmpty()) {
             exactWhitelistedIps.add(ip.trim());
-       
+        }
+    }
+   
