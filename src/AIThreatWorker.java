@@ -6,3 +6,4 @@ public class AIThreatWorker implements Callable<String> {
     private final LogEntry entry;
     private final IpProfile profile;
     private final BruteForceRule bruteForceRule = new BruteForceRule();
+    private final CredentialStuffingRule stuffingRule = new CredentialStuffingRule();
