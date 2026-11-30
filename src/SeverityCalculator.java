@@ -17,3 +17,5 @@ public class SeverityCalculator {
                 case "GEO_IMPOSSIBLE_TRAVEL":
                     baseScore += 30;
                     break;
+                default:
+                    baseScore += 15;
