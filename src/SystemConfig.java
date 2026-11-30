@@ -23,5 +23,8 @@ public class SystemConfig {
     public void setInputFilePath(String inputFilePath) {
         this.inputFilePath = inputFilePath;
     }
-   
+    public String getAlertOutputPath() {
+        return alertOutputPath;
+    }
+    
 }
