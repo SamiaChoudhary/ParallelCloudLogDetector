@@ -26,4 +26,5 @@ public class AIThreatWorker implements Callable<String> {
         if (portScanRule.evaluate(entry, profile)) triggered.add(portScanRule.getRuleName());
         if (geoRule.evaluate(entry, profile)) triggered.add(geoRule.getRuleName());
 
+        
         double aiConfidence = computeAnomalyConfidence();
