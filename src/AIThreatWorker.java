@@ -31,3 +31,4 @@ public class AIThreatWorker implements Callable<String> {
             int score = severityCalculator.calculateScore(triggered, aiConfidence);
             String level = severityCalculator.getSeverityLevel(score);
             aggregator.addAlert(entry.getIpAddress(), level, triggered);
+            return level;
