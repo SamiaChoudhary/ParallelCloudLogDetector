@@ -4,5 +4,6 @@ public class SystemConfig {
     private String jsonReportPath;
     private int workerThreadCount;
     private int queueCapacity;
-   
+    private int batchSize;
+    
 }
