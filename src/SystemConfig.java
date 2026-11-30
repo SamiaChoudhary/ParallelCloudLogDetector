@@ -68,5 +68,7 @@ public class SystemConfig {
     public boolean isEnableAutoBlock() {
         return enableAutoBlock;
     }
-   
+    public void setEnableAutoBlock(boolean enableAutoBlock) {
+        this.enableAutoBlock = enableAutoBlock;
+    }
 }
