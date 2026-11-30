@@ -10,7 +10,6 @@ public class LogGenerator {
         Random rand = new Random();
         try (BufferedWriter writer = new BufferedWriter(new FileWriter(filePath))) {
             writer.write("IP_Address,Failed_Attempts,Interval_Ms,Status\n");
-        }
         for (int i = 0; i < TOTAL_LOGS; i++) {
             String ip;
             int failedAttempts;
@@ -31,7 +30,8 @@ public class LogGenerator {
             }
             writer.write(ip + "," + failedAttempts + "," + intervalMs + "," + status + "\n");
         }
-    
+        System.out.println("Successfully generated " + TOTAL_LOGS + " logs in " + filePath);
+    }
         catch (IOException e) {
             System.err.println("Error generating logs: " + e.getMessage());
         }	
