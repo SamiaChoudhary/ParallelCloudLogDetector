@@ -35,5 +35,8 @@ public class SystemConfig {
     public void setJsonReportPath(String jsonReportPath) {
         this.jsonReportPath = jsonReportPath;
     }
+    public int getWorkerThreadCount() {
+        return workerThreadCount;
+    }
     
 }
