@@ -51,5 +51,7 @@ public class SystemConfig {
             this.queueCapacity = queueCapacity;
         }
     }
-    
-}
+    public int getBatchSize() {
+        return batchSize;
+    }
+    }
