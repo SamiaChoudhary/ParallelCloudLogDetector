@@ -40,3 +40,4 @@ public class AIThreatWorker implements Callable<String> {
         int total = Math.max(1, profile.getTotalRequests());
         double failRatio = (double) profile.getFailedAttempts() / total;
         return Math.min(1.0, failRatio * 1.2);
+    }
