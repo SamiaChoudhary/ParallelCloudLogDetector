@@ -13,3 +13,5 @@ public class AlertAggregator {
         allAlerts.add(formatted);
         alertsByIp.merge(ip, 1, Integer::sum);
     }
+
+    public List<String> getAllAlerts() {
