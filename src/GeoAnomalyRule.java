@@ -9,3 +9,4 @@ public class GeoAnomalyRule {
         String currentCountry = entry.getCountry();
         if (lastCountry == null || currentCountry == null) {
             return false;
+        }
