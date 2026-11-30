@@ -24,7 +24,6 @@ public class SeverityCalculator {
         int aiBonus = (int) (aiConfidence * 30);
         return Math.min(100, baseScore + aiBonus);
     }
-
     public String getSeverityLevel(int score) {
         if (score >= 80) return "CRITICAL";
         if (score >= 55) return "HIGH";
