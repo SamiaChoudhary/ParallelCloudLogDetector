@@ -8,3 +8,4 @@ public class GeoAnomalyRule {
         String lastCountry = profile.getLastKnownCountry();
         String currentCountry = entry.getCountry();
         if (lastCountry == null || currentCountry == null) {
+            return false;
