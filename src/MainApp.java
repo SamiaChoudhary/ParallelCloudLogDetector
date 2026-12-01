@@ -11,3 +11,4 @@ public class MainApp {
             Map<String, IpProfile> profiles = parser.buildProfiles(logs);
 
             MetricsCollector metrics = new MetricsCollector();
+            AlertAggregator finalAggregator = null;
