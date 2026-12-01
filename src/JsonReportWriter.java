@@ -19,3 +19,5 @@ public class JsonReportWriter {
                 String comma = (++count < times.size()) ? "," : "";
                 writer.printf("    {\"threads\": %d, \"timeMs\": %d, \"throughput\": %.2f}%s%n",
                         threads, time, tput, comma);
+            }
+            writer.println("  ]");
