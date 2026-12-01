@@ -1,19 +1,18 @@
 public class BruteForceRule {
     private static final int MAX_FAILED_ATTEMPTS = 5;
-    private static final long TIME_WINDOW_MS = 60000;
+    private static final double MIN_FAILURE_RATE = 75.0;
 
-    public boolean evaluate(LogEntry entry, IpProfile profile) {
-        if (entry == null || profile == null) {
+    public boolean isTriggered(LogEntry entry, IpProfile profile) {
+        if (entry == null || entry.isPoisonPill || profile == null) {
             return false;
         }
-        if (!"FAILED_LOGIN".equalsIgnoreCase(entry.getEventType())) {
-            return false;
-        }
-        long timeDiff = entry.getTimestamp() - profile.getFirstAttemptTime();
-        return profile.getFailedAttempts() >= MAX_FAILED_ATTEMPTS && timeDiff <= TIME_WINDOW_MS;
+        boolean highLogFailures = entry.failedAttempts >= MAX_FAILED_ATTEMPTS;
+        boolean highProfileFailures = profile.getFailedAttempts() >= MAX_FAILED_ATTEMPTS
+                && profile.getFailureRate() >= MIN_FAILURE_RATE;
+        return highLogFailures || highProfileFailures;
     }
 
     public String getRuleName() {
-        return "BRUTE_FORCE_DETECTION";
+        return "BRUTE_FORCE_ATTACK";
     }
 }
