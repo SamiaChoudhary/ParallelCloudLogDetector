@@ -6,3 +6,4 @@ import java.util.List;
 public class CsvAlertExporter {
     public void exportToCsv(String filePath, List<String> alerts) throws IOException {
         try (PrintWriter writer = new PrintWriter(new FileWriter(filePath))) {
+            writer.println("AlertID,Details");
