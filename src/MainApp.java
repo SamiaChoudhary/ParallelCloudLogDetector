@@ -20,3 +20,4 @@ public class MainApp {
                 long elapsed = poolManager.processLogsParallel(logs, profiles, aggregator);
                 metrics.recordRun(threads, logs.size(), elapsed);
                 finalAggregator = aggregator;
+            }
