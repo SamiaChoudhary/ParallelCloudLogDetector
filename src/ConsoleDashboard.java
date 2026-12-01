@@ -1,3 +1,3 @@
 import java.util.Map;
 
-public class ConsoleDashboard
+public class ConsoleDashboard {
