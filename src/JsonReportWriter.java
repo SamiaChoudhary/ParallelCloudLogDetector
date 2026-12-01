@@ -5,3 +5,4 @@ import java.util.List;
 import java.util.Map;
 
 public class JsonReportWriter {
+    public void writeReport(String filePath, MetricsCollector metrics, List<String> alerts) throws IOException {
