@@ -14,4 +14,4 @@ public class ConsoleDashboard {
             System.out.printf("Threads: %-3d | Time: %-6d ms | Throughput: %.2f logs/sec%n",
                     threads, ms, tput);
         }
-        System.out.println("====");
+        System.out.println("==================================================");
