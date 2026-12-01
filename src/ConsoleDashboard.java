@@ -15,3 +15,4 @@ public class ConsoleDashboard {
                     threads, ms, tput);
         }
         System.out.println("==================================================");
+    }
