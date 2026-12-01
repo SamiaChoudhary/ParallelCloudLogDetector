@@ -6,3 +6,4 @@ import java.util.Map;
 
 public class JsonReportWriter {
     public void writeReport(String filePath, MetricsCollector metrics, List<String> alerts) throws IOException {
+        try (PrintWriter writer = new PrintWriter(new FileWriter(filePath))) {
