@@ -6,4 +6,4 @@ public class ConsoleDashboard {
         System.out.println("   PARALLEL CLOUD LOG ANOMALY DETECTOR REPORT     ");
         System.out.println("==================================================");
         System.out.println("Total Threats Detected: " + aggregator.getTotalAlertCount());
-        System.out.println("--- Thread Scaling Benchmark ---");
+        System.out.println("\n--- Thread Scaling Benchmark ---");
