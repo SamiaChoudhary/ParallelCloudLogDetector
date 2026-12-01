@@ -15,3 +15,5 @@ public class WorkerPoolManager {
     public long processLogsParallel(List<LogEntry> logs, Map<String, IpProfile> profiles, AlertAggregator aggregator) throws Exception {
         ExecutorService executor = Executors.newFixedThreadPool(threadCount);
         List<AIThreatWorker> workers = new ArrayList<>();
+
+        for (LogEntry entry : logs) {
