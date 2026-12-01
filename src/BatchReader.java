@@ -7,4 +7,5 @@ public class BatchReader {
     private final int batchSize;
     private final CsvSanitizer sanitizer;
     private final LogValidator validator;
-    
+    public BatchReader(int batchSize) {
+        
