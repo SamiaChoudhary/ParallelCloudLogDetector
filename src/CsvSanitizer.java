@@ -19,4 +19,4 @@ public class CsvSanitizer {
         if (line == null) return false;
         String lower = line.trim().toLowerCase();
         return lower.startsWith("ip_address") || lower.startsWith("ip,");
-    
+    }
