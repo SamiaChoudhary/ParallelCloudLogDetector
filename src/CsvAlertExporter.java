@@ -8,3 +8,4 @@ public class CsvAlertExporter {
         try (PrintWriter writer = new PrintWriter(new FileWriter(filePath))) {
             writer.println("AlertID,Details");
             int id = 1;
+            for (String alert : alerts) {
