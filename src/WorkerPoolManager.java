@@ -6,3 +6,4 @@ import java.util.concurrent.Executors;
 import java.util.concurrent.Future;
 
 public class WorkerPoolManager {
+    private final int threadCount;
