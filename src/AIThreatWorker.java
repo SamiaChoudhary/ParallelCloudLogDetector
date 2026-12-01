@@ -90,3 +90,4 @@ public class AIThreatWorker implements Callable<ScanResult> {
         return Math.min(1.0, (0.45 * failureFactor) + (0.35 * speedFactor) + (0.20 * rateFactor));
     }
 }
+
