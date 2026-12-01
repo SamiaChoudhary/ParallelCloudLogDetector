@@ -33,4 +33,5 @@ public List<LogEntry> readNextBatch(BufferedReader reader, ScanResult scanResult
             } else {
                 scanResult.incrementMalformedLogs();
             }
-        
+        }
+       
