@@ -23,4 +23,5 @@ public List<LogEntry> readNextBatch(BufferedReader reader, ScanResult scanResult
             int failed = sanitizer.parseSafeInt(tokens[1], -1);
             int interval = sanitizer.parseSafeInt(tokens[2], -1);
             String status = sanitizer.normalizeStatus(tokens[3]);
-          
+            LogEntry entry = new LogEntry(tokens[0], failed, interval, status);
+           
