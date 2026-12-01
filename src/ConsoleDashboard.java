@@ -5,3 +5,4 @@ public class ConsoleDashboard {
         System.out.println("==================================================");
         System.out.println("   PARALLEL CLOUD LOG ANOMALY DETECTOR REPORT     ");
         System.out.println("==================================================");
+        System.out.println("Total Threats Detected: ");
