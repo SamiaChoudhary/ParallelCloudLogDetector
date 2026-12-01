@@ -16,4 +16,5 @@ public List<LogEntry> readNextBatch(BufferedReader reader, ScanResult scanResult
     List<LogEntry> batch = new ArrayList<>(batchSize);
     String line;
     while (batch.size() < batchSize && (line = reader.readLine()) != null) {
-       
+        if (sanitizer.isHeaderLine(line)) continue;
+        
