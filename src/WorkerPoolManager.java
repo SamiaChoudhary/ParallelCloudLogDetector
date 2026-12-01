@@ -11,3 +11,5 @@ public class WorkerPoolManager {
     public WorkerPoolManager(int threadCount) {
         this.threadCount = threadCount;
     }
+
+    public long processLogsParallel(List<LogEntry> logs, Map<String, IpProfile> profiles, AlertAggregator aggregator) throws Exception {
