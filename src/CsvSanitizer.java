@@ -3,4 +3,5 @@ public class CsvSanitizer {
         if (raw == null) return "";
         return raw.replace("\"", "").replace("'", "").trim();
     }
-   
+    public String normalizeStatus(String status) {
+        
