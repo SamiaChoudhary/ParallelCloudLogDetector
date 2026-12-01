@@ -24,4 +24,5 @@ public class LogValidator {
 	        return isValidIp(entry.ip)
 	            && isValidFailedAttempts(entry.failedAttempts)
 	            && isValidInterval(entry.intervalMs)
-	           
+	            && isValidStatus(entry.status);
+	
