@@ -5,4 +5,5 @@ public class LogValidator {
 	    );
 	    public boolean isValidIp(String ip) {
 	        if (ip == null || ip.trim().isEmpty()) return false;
-	       
+	        return IPV4_PATTERN.matcher(ip.trim()).matches();
+	   
