@@ -22,4 +22,5 @@ public class LogValidator {
 	        if (entry == null) return false;
 	        if (entry.isPoisonPill) return true;
 	        return isValidIp(entry.ip)
-	          
+	            && isValidFailedAttempts(entry.failedAttempts)
+	           
