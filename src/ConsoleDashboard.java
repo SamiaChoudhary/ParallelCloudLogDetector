@@ -1,4 +1,4 @@
 import java.util.Map;
 
 public class ConsoleDashboard {
-    public void displaySummary(MetricsCollector metrics, AlertAggregator aggregator)
+    public void displaySummary(MetricsCollector metrics, AlertAggregator aggregator) {
