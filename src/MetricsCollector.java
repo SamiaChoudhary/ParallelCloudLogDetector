@@ -11,3 +11,5 @@ public class MetricsCollector {
         executionTimesMs.put(threads, safeTime);
         throughputMap.put(threads, throughput);
     }
+
+    public Map<Integer, Long> getExecutionTimesMs() {
