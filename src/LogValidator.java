@@ -15,4 +15,5 @@ public class LogValidator {
 	    }
 	    public boolean isValidStatus(String status) {
 	        if (status == null) return false;
-	        
+	        String clean = status.trim().toUpperCase();
+	       
