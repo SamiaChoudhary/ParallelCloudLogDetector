@@ -11,3 +11,4 @@ public class CsvAlertExporter {
             for (String alert : alerts) {
                 writer.println(id++ + ",\"" + alert.replace("\"", "'") + "\"");
             }
+        }
