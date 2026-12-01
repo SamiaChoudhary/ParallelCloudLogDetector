@@ -20,3 +20,5 @@ public class CsvSanitizer {
         String lower = line.trim().toLowerCase();
         return lower.startsWith("ip_address") || lower.startsWith("ip,");
     }
+    public String[] splitAndCleanRow(String csvLine) {
+        
