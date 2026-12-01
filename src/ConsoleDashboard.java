@@ -9,4 +9,4 @@ public class ConsoleDashboard {
         System.out.println("\n--- Thread Scaling Benchmark ---");
         for (Map.Entry<Integer, Long> entry : metrics.getExecutionTimesMs().entrySet()) {
             int threads = entry.getKey();
-            long ms;
+            long ms = entry.getValue();
