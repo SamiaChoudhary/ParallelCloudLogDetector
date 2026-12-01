@@ -10,3 +10,4 @@ public class JsonReportWriter {
             writer.println("{");
             writer.println("  \"totalAlerts\": " + alerts.size() + ",");
             writer.println("  \"benchmarks\": [");
+            int count = 0;
