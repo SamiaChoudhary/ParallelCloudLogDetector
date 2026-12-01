@@ -8,3 +8,4 @@ public class ConsoleDashboard {
         System.out.println("Total Threats Detected: " + aggregator.getTotalAlertCount());
         System.out.println("\n--- Thread Scaling Benchmark ---");
         for (Map.Entry<Integer, Long> entry : metrics.getExecutionTimesMs().entrySet()) {
+            int threads;
