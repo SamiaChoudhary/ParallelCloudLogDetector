@@ -15,3 +15,4 @@ public class JsonReportWriter {
             for (Map.Entry<Integer, Long> entry : times.entrySet()) {
                 int threads = entry.getKey();
                 long time = entry.getValue();
+                double tput = metrics.getThroughputMap().get(threads);
