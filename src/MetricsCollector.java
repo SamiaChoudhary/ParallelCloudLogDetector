@@ -17,3 +17,4 @@ public class MetricsCollector {
     }
 
     public Map<Integer, Double> getThroughputMap() {
+        return throughputMap;
