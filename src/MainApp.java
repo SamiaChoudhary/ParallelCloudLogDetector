@@ -6,3 +6,4 @@ public class MainApp {
         try {
             // Member 1 components se logs aur profiles load karein
             LogGenerator generator = new LogGenerator();
+            List<LogEntry> logs = generator.generateLogs(1000);
