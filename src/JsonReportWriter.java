@@ -17,3 +17,5 @@ public class JsonReportWriter {
                 long time = entry.getValue();
                 double tput = metrics.getThroughputMap().get(threads);
                 String comma = (++count < times.size()) ? "," : "";
+                writer.printf("    {\"threads\": %d, \"timeMs\": %d, \"throughput\": %.2f}%s%n",
+                        threads, time, tput, comma);
