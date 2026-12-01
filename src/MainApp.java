@@ -14,4 +14,4 @@ public class MainApp {
             AlertAggregator finalAggregator = null;
 
             int[] threadConfigs = {1, 2, 4, 8};
-            for (int threds : thredConfigs) {
+            for (int threads : threadConfigs) {
