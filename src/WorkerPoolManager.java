@@ -18,3 +18,4 @@ public class WorkerPoolManager {
 
         for (LogEntry entry : logs) {
             IpProfile profile = profiles.get(entry.getIpAddress());
+            workers.add(new AIThreatWorker(entry, profile, aggregator));
