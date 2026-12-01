@@ -18,4 +18,5 @@ public List<LogEntry> readNextBatch(BufferedReader reader, ScanResult scanResult
     while (batch.size() < batchSize && (line = reader.readLine()) != null) {
         if (sanitizer.isHeaderLine(line)) continue;
         scanResult.incrementTotalLogs();
+        String[] tokens = sanitizer.splitAndCleanRow(line);
         
