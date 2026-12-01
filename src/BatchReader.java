@@ -6,4 +6,5 @@ import java.util.List;
 public class BatchReader {
     private final int batchSize;
     private final CsvSanitizer sanitizer;
-   
+    private final LogValidator validator;
+    
