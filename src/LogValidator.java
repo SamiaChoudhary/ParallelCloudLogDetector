@@ -21,4 +21,5 @@ public class LogValidator {
 	    public boolean isValidEntry(LogEntry entry) {
 	        if (entry == null) return false;
 	        if (entry.isPoisonPill) return true;
-	       
+	        return isValidIp(entry.ip)
+	          
