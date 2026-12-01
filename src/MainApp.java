@@ -15,3 +15,4 @@ public class MainApp {
 
             int[] threadConfigs = {1, 2, 4, 8};
             for (int threads : threadConfigs) {
+                AlertAggregator aggregator = new AlertAggregator();
