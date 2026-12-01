@@ -35,4 +35,5 @@ public List<LogEntry> readNextBatch(BufferedReader reader, ScanResult scanResult
             }
         }
         return batch;
+    }
    
