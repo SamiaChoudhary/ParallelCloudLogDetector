@@ -8,3 +8,4 @@ public class MainApp {
             LogGenerator generator = new LogGenerator();
             List<LogEntry> logs = generator.generateLogs(10000);
             LogParser parser = new LogParser();
+            Map<String, IpProfile> profiles = parser.buildProfiles(logs);
