@@ -27,3 +27,4 @@ public class WorkerPoolManager {
             f.get();
         }
         long elapsed = System.currentTimeMillis() - startTime;
+        executor.shutdown();
