@@ -26,3 +26,4 @@ public class WorkerPoolManager {
         for (Future<String> f : results) {
             f.get();
         }
+        long elapsed = System.currentTimeMillis() - startTime;
