@@ -12,4 +12,5 @@ public class BatchReader {
         this.sanitizer = new CsvSanitizer();
         this.validator = new LogValidator();
 }
-public List<LogEntry> readNextBatch(BufferedReader reader, ScanResult scanResult) 
+public List<LogEntry> readNextBatch(BufferedReader reader, ScanResult scanResult) throws IOException {
+   
