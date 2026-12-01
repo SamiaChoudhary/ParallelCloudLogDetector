@@ -17,3 +17,4 @@ public class WorkerPoolManager {
         List<AIThreatWorker> workers = new ArrayList<>();
 
         for (LogEntry entry : logs) {
+            IpProfile profile = profiles.get(entry.getIpAddress());
