@@ -4,4 +4,5 @@ public class CsvSanitizer {
         return raw.replace("\"", "").replace("'", "").trim();
     }
     public String normalizeStatus(String status) {
+        String clean = sanitizeField(status).toUpperCase();
         
