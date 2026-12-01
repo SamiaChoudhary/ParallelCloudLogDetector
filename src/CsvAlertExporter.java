@@ -12,4 +12,5 @@ public class CsvAlertExporter {
                 writer.println(id++ + ",\"" + alert.replace("\"", "'") + "\"");
             }
         }
+    }
 }
