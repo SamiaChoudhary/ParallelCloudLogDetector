@@ -18,4 +18,5 @@ public class LogValidator {
 	        String clean = status.trim().toUpperCase();
 	        return "SUCCESS".equals(clean) || "FAILED".equals(clean) || "BLOCKED".equals(clean);
 	    }
-	   
+	    public boolean isValidEntry(LogEntry entry) {
+	       
