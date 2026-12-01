@@ -1,3 +1,4 @@
 public class CsvSanitizer {
     public String sanitizeField(String raw) {
+        if (raw == null) return "";
        
