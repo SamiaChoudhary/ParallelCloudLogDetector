@@ -10,4 +10,5 @@ public class LogValidator {
 	    public boolean isValidFailedAttempts(int attempts) {
 	        return attempts >= ThresholdConstants.MIN_VALID_FAILED_ATTEMPTS && attempts <= 100000;
 	    }
-	    
+	    public boolean isValidInterval(int intervalMs) {
+	        
