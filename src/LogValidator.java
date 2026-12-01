@@ -7,4 +7,5 @@ public class LogValidator {
 	        if (ip == null || ip.trim().isEmpty()) return false;
 	        return IPV4_PATTERN.matcher(ip.trim()).matches();
 	    }
-	   
+	    public boolean isValidFailedAttempts(int attempts) {
+	       
