@@ -14,4 +14,5 @@ public class BatchReader {
 }
 public List<LogEntry> readNextBatch(BufferedReader reader, ScanResult scanResult) throws IOException {
     List<LogEntry> batch = new ArrayList<>(batchSize);
+    String line;
    
