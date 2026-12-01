@@ -15,4 +15,5 @@ public class CsvSanitizer {
             return defaultValue;
         }
     }
-   
+    public boolean isHeaderLine(String line) {
+       
