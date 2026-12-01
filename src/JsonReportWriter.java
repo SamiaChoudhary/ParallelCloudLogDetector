@@ -13,3 +13,5 @@ public class JsonReportWriter {
             int count = 0;
             Map<Integer, Long> times = metrics.getExecutionTimesMs();
             for (Map.Entry<Integer, Long> entry : times.entrySet()) {
+                int threads = entry.getKey();
+                long time = entry.getValue();
