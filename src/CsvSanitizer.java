@@ -27,4 +27,4 @@ public class CsvSanitizer {
         for (int i = 0; i < rawTokens.length; i++) {
             cleaned[i] = sanitizeField(rawTokens[i]);
         }
-       
+        return cleaned;
