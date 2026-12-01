@@ -23,4 +23,5 @@ public class CsvSanitizer {
     public String[] splitAndCleanRow(String csvLine) {
         if (csvLine == null || csvLine.trim().isEmpty()) return new String[0];
         String[] rawTokens = csvLine.split(",");
-       
+        String[] cleaned = new String[rawTokens.length];
+      
