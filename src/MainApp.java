@@ -7,4 +7,4 @@ public class MainApp {
             // Member 1 components se logs aur profiles load karein
             LogGenerator generator = new LogGenerator();
             List<LogEntry> logs = generator.generateLogs(10000);
-            LogPrser parser = new LogPrser();
+            LogParser parser = new LogParser();
