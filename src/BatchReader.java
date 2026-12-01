@@ -13,4 +13,5 @@ public class BatchReader {
         this.validator = new LogValidator();
 }
 public List<LogEntry> readNextBatch(BufferedReader reader, ScanResult scanResult) throws IOException {
+    List<LogEntry> batch = new ArrayList<>(batchSize);
    
