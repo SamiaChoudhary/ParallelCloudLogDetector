@@ -11,3 +11,4 @@ public class ConsoleDashboard {
             int threads = entry.getKey();
             long ms = entry.getValue();
             double tput = metrics.getThroughputMap().get(threads);
+            System.out.printf("Threads: %-3d | Time: %-6d ms | Throughput: %.2f logs/sec%n",
