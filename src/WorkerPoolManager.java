@@ -10,3 +10,4 @@ public class WorkerPoolManager {
 
     public WorkerPoolManager(int threadCount) {
         this.threadCount = threadCount;
+    }
