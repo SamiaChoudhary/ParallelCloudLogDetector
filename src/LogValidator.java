@@ -25,4 +25,5 @@ public class LogValidator {
 	            && isValidFailedAttempts(entry.failedAttempts)
 	            && isValidInterval(entry.intervalMs)
 	            && isValidStatus(entry.status);
+	    }
 	
