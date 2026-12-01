@@ -30,3 +30,5 @@ public class MainApp {
 
             JsonReportWriter jsonWriter = new JsonReportWriter();
             jsonWriter.writeReport("benchmark_report.json", metrics, finalAggregator.getAllAlerts());
+
+            System.out.println("Reports exported sucessfully!");
