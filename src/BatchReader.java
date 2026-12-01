@@ -25,4 +25,5 @@ public List<LogEntry> readNextBatch(BufferedReader reader, ScanResult scanResult
             String status = sanitizer.normalizeStatus(tokens[3]);
             LogEntry entry = new LogEntry(tokens[0], failed, interval, status);
             if (validator.isValidEntry(entry)) {
+                scanResult.incrementValidLogs();
                
