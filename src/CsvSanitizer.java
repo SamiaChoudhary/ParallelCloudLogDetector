@@ -28,3 +28,4 @@ public class CsvSanitizer {
             cleaned[i] = sanitizeField(rawTokens[i]);
         }
         return cleaned;
+    }
