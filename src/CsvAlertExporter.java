@@ -9,3 +9,4 @@ public class CsvAlertExporter {
             writer.println("AlertID,Details");
             int id = 1;
             for (String alert : alerts) {
+                writer.println(id++ + ",\"" + alert.replace("\"", "'") + "\"");
