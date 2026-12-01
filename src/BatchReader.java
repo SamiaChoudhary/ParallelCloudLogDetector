@@ -28,3 +28,5 @@ public List<LogEntry> readNextBatch(BufferedReader reader, ScanResult scanResult
                 scanResult.incrementValidLogs();
                 batch.add(entry);
             } else {
+                    scanResult.incrementMalformedLogs();
+               
