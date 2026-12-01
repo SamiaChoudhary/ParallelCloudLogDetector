@@ -12,3 +12,5 @@ public class MainApp {
 
             MetricsCollector metrics = new MetricsCollector();
             AlertAggregator finalAggregator = null;
+
+            int[] threadConfigs = {1, 2, 4};
