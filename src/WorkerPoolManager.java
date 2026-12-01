@@ -25,3 +25,4 @@ public class WorkerPoolManager {
         List<Future<String>> results = executor.invokeAll(workers);
         for (Future<String> f : results) {
             f.get();
+        }
