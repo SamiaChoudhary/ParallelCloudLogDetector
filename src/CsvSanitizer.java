@@ -13,4 +13,4 @@ public class CsvSanitizer {
             return Integer.parseInt(sanitizeField(value));
         } catch (NumberFormatException e) {
             return defaultValue;
-        
+        }
