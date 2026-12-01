@@ -32,3 +32,4 @@ public class MainApp {
             jsonWriter.writeReport("benchmark_report.json", metrics, finalAggregator.getAllAlerts());
 
             System.out.println("Reports exported successfully!");
+        } catch (Exception e) {
