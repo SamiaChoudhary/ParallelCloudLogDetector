@@ -21,3 +21,7 @@ public class JsonReportWriter {
                         threads, time, tput, comma);
             }
             writer.println("  ]");
+            writer.println("}");
+        }
+    }
+}
