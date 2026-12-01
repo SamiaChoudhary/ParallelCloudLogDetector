@@ -7,3 +7,4 @@ public class MetricsCollector {
 
     public void recordRun(int threads, int totalLogs, long timeMs) {
         long safeTime = Math.max(1, timeMs);
+        double throughput = (totalLogs * 1000.0) / safeTime;
