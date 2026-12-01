@@ -8,4 +8,5 @@ public class CsvSanitizer {
         if (clean.isEmpty()) return "UNKNOWN";
         return clean;
     }
-    
+    public int parseSafeInt(String value, int defaultValue) {
+        
