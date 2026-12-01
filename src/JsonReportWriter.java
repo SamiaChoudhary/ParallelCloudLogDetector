@@ -12,3 +12,4 @@ public class JsonReportWriter {
             writer.println("  \"benchmarks\": [");
             int count = 0;
             Map<Integer, Long> times = metrics.getExecutionTimesMs();
+            for (Map.Entry<Integer, Long> entry : times.entrySet()) {
