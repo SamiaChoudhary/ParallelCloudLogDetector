@@ -9,3 +9,4 @@ public class MetricsCollector {
         long safeTime = Math.max(1, timeMs);
         double throughput = (totalLogs * 1000.0) / safeTime;
         executionTimesMs.put(threads, safeTime);
+        throughputMap.put(threads, throughput);
