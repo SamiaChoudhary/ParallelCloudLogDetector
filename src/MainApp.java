@@ -26,3 +26,4 @@ public class MainApp {
             dashboard.displaySummary(metrics, finalAggregator);
 
             CsvAlertExporter csvExporter = new CsvAlertExporter();
+            csvExporter.exportToCsv("alerts_outpt.csv", finalAggregator.getAllAlerts());
