@@ -12,4 +12,5 @@ public class LogValidator {
 	    }
 	    public boolean isValidInterval(int intervalMs) {
 	        return intervalMs >= 0 && intervalMs <= ThresholdConstants.MAX_ALLOWED_INTERVAL_MS;
-	   
+	    }
+	    
