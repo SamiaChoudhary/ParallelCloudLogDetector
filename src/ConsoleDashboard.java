@@ -10,3 +10,4 @@ public class ConsoleDashboard {
         for (Map.Entry<Integer, Long> entry : metrics.getExecutionTimesMs().entrySet()) {
             int threads = entry.getKey();
             long ms = entry.getValue();
+            double tput;
