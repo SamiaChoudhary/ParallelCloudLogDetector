@@ -10,4 +10,5 @@ public class BatchReader {
     public BatchReader(int batchSize) {
         this.batchSize = batchSize;
         this.sanitizer = new CsvSanitizer();
-       
+        this.validator = new LogValidator();
+   
