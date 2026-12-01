@@ -18,4 +18,5 @@ public class CsvSanitizer {
     public boolean isHeaderLine(String line) {
         if (line == null) return false;
         String lower = line.trim().toLowerCase();
-       
+        return lower.startsWith("ip_address") || lower.startsWith("ip,");
+    
