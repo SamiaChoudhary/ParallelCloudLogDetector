@@ -1,6 +1,6 @@
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.Future;
@@ -9,25 +9,35 @@ public class WorkerPoolManager {
     private final int threadCount;
 
     public WorkerPoolManager(int threadCount) {
-        this.threadCount = threadCount;
+        this.threadCount = Math.max(1, threadCount);
     }
 
-    public long processLogsParallel(List<LogEntry> logs, Map<String, IpProfile> profiles, AlertAggregator aggregator) throws Exception {
+    public List<ScanResult> executeParallelScan(List<LogEntry> allLogs,
+                                                ConcurrentHashMap<String, IpProfile> ipProfiles,
+                                                AlertAggregator aggregator) throws Exception {
         ExecutorService executor = Executors.newFixedThreadPool(threadCount);
-        List<AIThreatWorker> workers = new ArrayList<>();
+        List<Future<ScanResult>> futures = new ArrayList<>();
 
-        for (LogEntry entry : logs) {
-            IpProfile profile = profiles.get(entry.getIpAddress());
-            workers.add(new AIThreatWorker(entry, profile, aggregator));
+        int totalLogs = allLogs.size();
+        int chunkSize = (int) Math.ceil((double) totalLogs / threadCount);
+
+        for (int i = 0; i < threadCount; i++) {
+            int start = i * chunkSize;
+            int end = Math.min(start + chunkSize, totalLogs);
+            if (start >= totalLogs) {
+                break;
+            }
+            List<LogEntry> chunk = allLogs.subList(start, end);
+            AIThreatWorker worker = new AIThreatWorker(i + 1, chunk, ipProfiles, aggregator);
+            futures.add(executor.submit(worker));
         }
 
-        long startTime = System.currentTimeMillis();
-        List<Future<String>> results = executor.invokeAll(workers);
-        for (Future<String> f : results) {
-            f.get();
+        List<ScanResult> results = new ArrayList<>();
+        for (Future<ScanResult> future : futures) {
+            results.add(future.get());
         }
-        long elapsed = System.currentTimeMillis() - startTime;
+
         executor.shutdown();
-        return elapsed;
+        return results;
     }
 }
