@@ -20,3 +20,5 @@ public class WorkerPoolManager {
             IpProfile profile = profiles.get(entry.getIpAddress());
             workers.add(new AIThreatWorker(entry, profile, aggregator));
         }
+
+        long startTime = System.currentTimeMillis();
