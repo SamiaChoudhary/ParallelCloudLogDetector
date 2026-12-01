@@ -28,4 +28,4 @@ public class MainApp {
             CsvAlertExporter csvExporter = new CsvAlertExporter();
             csvExporter.exportToCsv("alerts_output.csv", finalAggregator.getAllAlerts());
 
-            JsonReportWrier jsonWriter = new JsonReportWrier();
+            JsonReportWriter jsonWriter = new JsonReportWriter();
