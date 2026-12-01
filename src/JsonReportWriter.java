@@ -11,3 +11,4 @@ public class JsonReportWriter {
             writer.println("  \"totalAlerts\": " + alerts.size() + ",");
             writer.println("  \"benchmarks\": [");
             int count = 0;
+            Map<Integer, Long> times = metrics.getExecutionTimesMs();
