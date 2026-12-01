@@ -31,20 +31,20 @@ public class MainApp {
                 poolManager.executeParallelScan(logs, profiles, runAggregator);
                 long elapsedMs = Math.max(1L, (System.nanoTime() - startTime) / 1_000_000L);
 
-                metricsCollector.recordRun(threads, logs.size(), elapsedMs, runAggregator.getTotalAlerts());
+                metricsCollector.recordRun(threads, logs.size(), elapsedMs);
                 if (threads == 8) {
                     finalAggregator = runAggregator;
                 }
             }
 
             ConsoleDashboard dashboard = new ConsoleDashboard();
-            dashboard.displaySummary(logs.size(), finalAggregator, metricsCollector);
+            dashboard.displaySummary(metricsCollector, finalAggregator);
 
             CsvAlertExporter csvExporter = new CsvAlertExporter();
-            csvExporter.exportAlerts("alerts_output.csv", finalAggregator.getAlerts());
+            csvExporter.exportToCsv("alerts_output.csv", finalAggregator.getAllAlerts());
 
             JsonReportWriter jsonWriter = new JsonReportWriter();
-            jsonWriter.writeBenchmarkReport("benchmark_report.json", metricsCollector);
+            jsonWriter.writeReport("benchmark_report.json", metricsCollector, finalAggregator.getAllAlerts());
 
             System.out.println("Execution completed! Reports saved: alerts_output.csv & benchmark_report.json");
         } catch (Exception e) {
