@@ -13,3 +13,4 @@ public class MetricsCollector {
     }
 
     public Map<Integer, Long> getExecutionTimesMs() {
+        return executionTimesMs;
