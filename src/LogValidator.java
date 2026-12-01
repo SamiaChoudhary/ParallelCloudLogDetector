@@ -14,4 +14,5 @@ public class LogValidator {
 	        return intervalMs >= 0 && intervalMs <= ThresholdConstants.MAX_ALLOWED_INTERVAL_MS;
 	    }
 	    public boolean isValidStatus(String status) {
-	       
+	        if (status == null) return false;
+	        
