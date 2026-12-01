@@ -24,3 +24,5 @@ public class MainApp {
 
             ConsoleDashboard dashboard = new ConsoleDashboard();
             dashboard.displaySummary(metrics, finalAggregator);
+
+            CsvAlertExporer csvExporter = new CsvAlertExporer();
