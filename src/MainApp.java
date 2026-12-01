@@ -9,3 +9,5 @@ public class MainApp {
             List<LogEntry> logs = generator.generateLogs(10000);
             LogParser parser = new LogParser();
             Map<String, IpProfile> profiles = parser.buildProfiles(logs);
+
+            MetrcsCollector metrics = new MetrcsCollector();
