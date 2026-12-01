@@ -16,3 +16,4 @@ public class JsonReportWriter {
                 int threads = entry.getKey();
                 long time = entry.getValue();
                 double tput = metrics.getThroughputMap().get(threads);
+                String comma = (++count < times.size()) ? "," : "";
