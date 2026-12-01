@@ -25,4 +25,5 @@ public class CsvSanitizer {
         String[] rawTokens = csvLine.split(",");
         String[] cleaned = new String[rawTokens.length];
         for (int i = 0; i < rawTokens.length; i++) {
-           
+            cleaned[i] = sanitizeField(rawTokens[i]);
+        
