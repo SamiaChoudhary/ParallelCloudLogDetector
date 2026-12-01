@@ -33,3 +33,4 @@ public class MainApp {
 
             System.out.println("Reports exported successfully!");
         } catch (Exception e) {
+            e.printStackTrace();
