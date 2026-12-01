@@ -4,4 +4,5 @@ public class LogValidator {
 	        "^((25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\\.){3}(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)$"
 	    );
 	    public boolean isValidIp(String ip) {
+	        if (ip == null || ip.trim().isEmpty()) return false;
 	       
