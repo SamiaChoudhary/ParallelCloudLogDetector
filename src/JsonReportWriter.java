@@ -9,3 +9,4 @@ public class JsonReportWriter {
         try (PrintWriter writer = new PrintWriter(new FileWriter(filePath))) {
             writer.println("{");
             writer.println("  \"totalAlerts\": " + alerts.size() + ",");
+            writer.println("  \"benchmarks\": [");
