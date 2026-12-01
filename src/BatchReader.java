@@ -21,4 +21,5 @@ public List<LogEntry> readNextBatch(BufferedReader reader, ScanResult scanResult
         String[] tokens = sanitizer.splitAndCleanRow(line);
         if (tokens.length == 4) {
             int failed = sanitizer.parseSafeInt(tokens[1], -1);
-           
+            int interval = sanitizer.parseSafeInt(tokens[2], -1);
+          
