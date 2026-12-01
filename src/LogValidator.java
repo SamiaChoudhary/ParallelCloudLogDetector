@@ -19,4 +19,5 @@ public class LogValidator {
 	        return "SUCCESS".equals(clean) || "FAILED".equals(clean) || "BLOCKED".equals(clean);
 	    }
 	    public boolean isValidEntry(LogEntry entry) {
-	       
+	        if (entry == null) return false;
+	        
