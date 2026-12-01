@@ -17,4 +17,5 @@ public class CsvSanitizer {
     }
     public boolean isHeaderLine(String line) {
         if (line == null) return false;
+        String lower = line.trim().toLowerCase();
        
