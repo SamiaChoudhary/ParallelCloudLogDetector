@@ -22,4 +22,4 @@ public class MainApp {
                 finalAggregator = aggregator;
             }
 
-            ConsleDashboard dashboard = new ConsleDashboard();
+            ConsoleDashboard dashboard = new ConsoleDashboard();
