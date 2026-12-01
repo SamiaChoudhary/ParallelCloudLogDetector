@@ -11,4 +11,5 @@ public class BatchReader {
         this.batchSize = batchSize;
         this.sanitizer = new CsvSanitizer();
         this.validator = new LogValidator();
-    }
+}
+public List<LogEntry> readNextBatch(BufferedReader reader, ScanResult scanResult) 
