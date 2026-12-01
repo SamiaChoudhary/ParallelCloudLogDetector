@@ -10,4 +10,4 @@ public class MainApp {
             LogParser parser = new LogParser();
             Map<String, IpProfile> profiles = parser.buildProfiles(logs);
 
-            MetrcsCollector metrics = new MetrcsCollector();
+            MetricsCollector metrics = new MetricsCollector();
