@@ -1,4 +1,6 @@
+import java.util.ArrayList;
 import java.util.List;
+import java.util.UUID;
 import java.util.concurrent.Callable;
 import java.util.concurrent.ConcurrentHashMap;
 
@@ -30,14 +32,19 @@ public class AIThreatWorker implements Callable<ScanResult> {
     @Override
     public ScanResult call() {
         long startTime = System.nanoTime();
-        int processedCount = 0;
-        int threatCount = 0;
+        ScanResult result = new ScanResult();
 
         for (LogEntry entry : logChunk) {
-            if (entry == null || entry.isPoisonPill || entry.ip == null) {
+            if (entry == null || entry.isPoisonPill) {
                 continue;
             }
-            processedCount++;
+            result.incrementTotalLogs();
+
+            if (entry.ip == null || entry.ip.isEmpty()) {
+                result.incrementMalformedLogs();
+                continue;
+            }
+            result.incrementValidLogs();
 
             IpProfile profile = ipProfiles.computeIfAbsent(entry.ip, IpProfile::new);
             boolean isFailed = "FAILED".equalsIgnoreCase(entry.status);
@@ -45,25 +52,28 @@ public class AIThreatWorker implements Callable<ScanResult> {
                 profile.recordAttempt(isFailed, entry.intervalMs);
             }
 
-            String detectedRule = null;
+            List<String> triggeredRules = new ArrayList<>();
             if (bruteForceRule.isTriggered(entry, profile)) {
-                detectedRule = bruteForceRule.getRuleName();
-            } else if (credentialStuffingRule.isTriggered(entry, profile)) {
-                detectedRule = credentialStuffingRule.getRuleName();
-            } else if (portScanRule.isTriggered(entry, profile)) {
-                detectedRule = portScanRule.getRuleName();
-            } else if (geoAnomalyRule.isTriggered(entry, profile)) {
-                detectedRule = geoAnomalyRule.getRuleName();
+                triggeredRules.add("BRUTE_FORCE_DETECTION");
+            }
+            if (credentialStuffingRule.isTriggered(entry, profile)) {
+                triggeredRules.add("CREDENTIAL_STUFFING");
+            }
+            if (portScanRule.isTriggered(entry, profile)) {
+                triggeredRules.add("PORT_SCAN_DETECTION");
+            }
+            if (geoAnomalyRule.isTriggered(entry, profile)) {
+                triggeredRules.add("GEO_IMPOSSIBLE_TRAVEL");
             }
 
             double aiConfidence = computeAiAnomalyScore(entry, profile);
-            if (detectedRule != null || aiConfidence >= 0.80) {
-                if (detectedRule == null) {
-                    detectedRule = "AI_ANOMALY_BEHAVIOR";
+            if (!triggeredRules.isEmpty() || aiConfidence >= ThresholdConstants.AI_CONFIDENCE_THRESHOLD) {
+                if (triggeredRules.isEmpty()) {
+                    triggeredRules.add("AI_ANOMALY_BEHAVIOR");
                 }
-                double riskScore = severityCalculator.calculateRiskScore(
-                        profile.getFailedAttempts(), entry.intervalMs, aiConfidence);
-                String severity = severityCalculator.classifySeverity(riskScore);
+
+                int riskScore = severityCalculator.calculateScore(triggeredRules, aiConfidence);
+                String severity = severityCalculator.getSeverityLevel(riskScore);
 
                 synchronized (profile) {
                     profile.setRiskScore(riskScore);
@@ -72,15 +82,19 @@ public class AIThreatWorker implements Callable<ScanResult> {
                     }
                 }
 
+                String alertId = "ALT-" + workerId + "-" + UUID.randomUUID().toString().substring(0, 6);
+                String primaryThreat = triggeredRules.get(0);
                 ThreatAlert alert = new ThreatAlert(
-                        entry.ip, detectedRule, severity, riskScore, aiConfidence, System.currentTimeMillis());
-                aggregator.addAlert(alert);
-                threatCount++;
+                        alertId, entry.ip, primaryThreat, severity, profile.getFailedAttempts(), riskScore);
+
+                result.addAlert(alert);
+                aggregator.addAlert(entry.ip, severity, triggeredRules);
             }
         }
 
-        long durationMs = (System.nanoTime() - startTime) / 1_000_000L;
-        return new ScanResult(workerId, processedCount, threatCount, durationMs);
+        long durationMs = Math.max(1L, (System.nanoTime() - startTime) / 1_000_000L);
+        result.setExecutionTimeMs(durationMs);
+        return result;
     }
 
     private double computeAiAnomalyScore(LogEntry entry, IpProfile profile) {
@@ -90,4 +104,3 @@ public class AIThreatWorker implements Callable<ScanResult> {
         return Math.min(1.0, (0.45 * failureFactor) + (0.35 * speedFactor) + (0.20 * rateFactor));
     }
 }
-
