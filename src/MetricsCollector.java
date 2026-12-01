@@ -15,3 +15,5 @@ public class MetricsCollector {
     public Map<Integer, Long> getExecutionTimesMs() {
         return executionTimesMs;
     }
+
+    public Map<Integer, Double> getThroughputMap() {
