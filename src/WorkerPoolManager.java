@@ -22,3 +22,4 @@ public class WorkerPoolManager {
         }
 
         long startTime = System.currentTimeMillis();
+        List<Future<String>> results = executor.invokeAll(workers);
