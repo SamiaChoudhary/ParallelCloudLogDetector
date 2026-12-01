@@ -21,3 +21,5 @@ public class MainApp {
                 metrics.recordRun(threads, logs.size(), elapsed);
                 finalAggregator = aggregator;
             }
+
+            ConsleDashboard dashboard = new ConsleDashboard();
