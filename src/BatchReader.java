@@ -29,5 +29,7 @@ public List<LogEntry> readNextBatch(BufferedReader reader, ScanResult scanResult
                 batch.add(entry);
             } else {
                     scanResult.incrementMalformedLogs();
-                }}
+                }
+        } else 
+        
             
