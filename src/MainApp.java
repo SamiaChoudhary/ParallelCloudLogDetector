@@ -18,3 +18,4 @@ public class MainApp {
                 AlertAggregator aggregator = new AlertAggregator();
                 WorkerPoolManager poolManager = new WorkerPoolManager(threads);
                 long elapsed = poolManager.processLogsParallel(logs, profiles, aggregator);
+                metrics.recordRun(threads, logs.size(), elapsed);
