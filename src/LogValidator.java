@@ -8,4 +8,5 @@ public class LogValidator {
 	        return IPV4_PATTERN.matcher(ip.trim()).matches();
 	    }
 	    public boolean isValidFailedAttempts(int attempts) {
-	       
+	        return attempts >= ThresholdConstants.MIN_VALID_FAILED_ATTEMPTS && attempts <= 100000;
+	    
