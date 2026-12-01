@@ -39,4 +39,4 @@ public List<LogEntry> readNextBatch(BufferedReader reader, ScanResult scanResult
     public BufferedReader openReader(String filePath) throws IOException {
         return new BufferedReader(new FileReader(filePath));
     }
-    
+    }
