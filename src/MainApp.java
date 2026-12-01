@@ -5,3 +5,4 @@ public class MainApp {
     public static void main(String[] args) {
         try {
             // Member 1 components se logs aur profiles load karein
+            LogGenrator generator = new LogGenrator();
