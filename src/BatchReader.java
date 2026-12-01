@@ -27,4 +27,4 @@ public List<LogEntry> readNextBatch(BufferedReader reader, ScanResult scanResult
             if (validator.isValidEntry(entry)) {
                 scanResult.incrementValidLogs();
                 batch.add(entry);
-            } 
+            } else 
