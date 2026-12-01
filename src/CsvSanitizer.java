@@ -5,4 +5,5 @@ public class CsvSanitizer {
     }
     public String normalizeStatus(String status) {
         String clean = sanitizeField(status).toUpperCase();
+        if (clean.isEmpty()) return "UNKNOWN";
         
