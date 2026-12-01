@@ -7,4 +7,5 @@ public class CsvSanitizer {
         String clean = sanitizeField(status).toUpperCase();
         if (clean.isEmpty()) return "UNKNOWN";
         return clean;
-   
+    }
+    
