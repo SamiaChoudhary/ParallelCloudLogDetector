@@ -18,4 +18,5 @@ public class CliArgumentParser {
                         config.setWorkerThreadCount(Integer.parseInt(args[++i]));
                     }
                     break;
-               
+                case "--autoblock":
+                   
