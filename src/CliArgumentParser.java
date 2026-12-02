@@ -34,3 +34,4 @@ public class CliArgumentParser {
     public void printUsage() {
         System.out.println("Usage: java MainApp [--input <file>] [--output <file>] [--threads <n>] [--autoblock]");
     }
+}
