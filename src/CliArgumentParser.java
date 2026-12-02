@@ -27,4 +27,5 @@ public class CliArgumentParser {
                 default:
                     break;
             }
+        }
        
