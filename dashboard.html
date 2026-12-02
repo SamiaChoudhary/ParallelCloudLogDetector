@@ -117,3 +117,68 @@ tr:hover { background-color: rgba(255, 255, 255, 0.03); }
 </tbody>
 </table>
 </div>
+
+<script>
+document.getElementById('csvFileInput').addEventListener('change', function(event) {
+const file = event.target.files[0];
+if (!file) return;
+
+const reader = new FileReader();
+reader.onload = function(e) {
+const lines = e.target.result.trim().split(/\r?\n/);
+const tbody = document.getElementById('alertsBody');
+let critical = 0;
+let totalParsed = 0;
+const ips = new Set();
+const rowsHtml = [];
+
+// Format from CsvAlertExporter: 1,"[CRITICAL] IP=192.168.1.104 | Rules=[BRUTE_FORCE_DETECTION]"
+const pattern = /^(\d+),"?\[([A-Z]+)\]\s*IP=([^\|]+)\|\s*Rules=\[(.*?)\]"?$/;
+
+for (let i = 1; i < lines.length; i++) {
+const line = lines[i].trim();
+if (!line) continue;
+
+const match = line.match(pattern);
+if (match) {
+totalParsed++;
+const id = 'ALT-' + match[1];
+const severity = match[2].trim();
+const ip = match[3].trim();
+const rules = match[4].trim();
+
+ips.add(ip);
+if (severity === 'CRITICAL') critical++;
+
+// Render first 500 rows in DOM for fast browser performance
+if (rowsHtml.length < 500) {
+rowsHtml.push(`<tr>
+<td>${id}</td>
+<td>${ip}</td>
+<td>${rules}</td>
+<td><span class="sev-${severity}">${severity}</span></td>
+</tr>`);
+}
+}
+}
+
+tbody.innerHTML = rowsHtml.join('');
+document.getElementById('totalAlerts').textContent = totalParsed.toLocaleString();
+document.getElementById('criticalCount').textContent = critical.toLocaleString();
+document.getElementById('uniqueIps').textContent = ips.size.toLocaleString();
+document.getElementById('tableStatus').textContent =
+`Loaded ${totalParsed.toLocaleString()} total alerts from ${file.name} (displaying top ${rowsHtml.length} entries for smooth browsing).`;
+};
+reader.readAsText(file);
+});
+
+function filterTable() {
+const query = document.getElementById('searchInput').value.toLowerCase();
+const rows = document.querySelectorAll('#alertsBody tr');
+rows.forEach(row => {
+row.style.display = row.textContent.toLowerCase().includes(query) ? '' : 'none';
+});
+}
+</script>
+</body>
+</html>
