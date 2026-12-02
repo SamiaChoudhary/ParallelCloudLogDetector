@@ -12,4 +12,5 @@ public class CliArgumentParser {
                 case "-o":
                     if (i + 1 < args.length) config.setAlertOutputPath(args[++i]);
                     break;
-               
+                case "--threads":
+                
