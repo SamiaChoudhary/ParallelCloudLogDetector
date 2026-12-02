@@ -78,4 +78,9 @@
 																												});
 																												function filterTable() {
 																												const query = document.getElementById('searchInput').value.toLowerCase();
+																												const rows = document.querySelectorAll('#alertsBody tr');
+																												rows.forEach(row => {
+																												row.style.display = row.textContent.toLowerCase().includes(query) ? '' : 'none';
+																												});
+																												}
 																												
