@@ -68,3 +68,5 @@
 							}
 							}
 														tbody.innerHTML = rowsHtml.join('');
+														document.getElementById('totalAlerts').textContent = totalParsed.toLocaleString();
+														document.getElementById('criticalCount').textContent = critical.toLocaleString();
