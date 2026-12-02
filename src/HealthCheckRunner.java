@@ -23,4 +23,5 @@ public class HealthCheckRunner {}
             System.err.println("[HealthCheck] Insufficient JVM heap memory.");
             return false;
         }
-        
+        return true;
+   
