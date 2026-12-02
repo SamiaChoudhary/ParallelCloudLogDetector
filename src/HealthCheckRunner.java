@@ -20,4 +20,5 @@ public class HealthCheckRunner {}
             return false;
         }
         if (getAvailableMemoryMb() < 64) {
-            System.err.println("[HealthCheck]
+            System.err.println("[HealthCheck] Insufficient JVM heap memory.");
+           
