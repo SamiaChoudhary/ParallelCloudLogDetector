@@ -54,3 +54,5 @@
 						const severity = match[2].trim();
 						const ip = match[3].trim();
 						const rules = match[4].trim();
+						ips.add(ip);
+						if (severity === 'CRITICAL') critical++;
