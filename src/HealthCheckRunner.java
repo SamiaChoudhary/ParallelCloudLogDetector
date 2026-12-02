@@ -10,10 +10,9 @@ public class HealthCheckRunner {}
         long freeMem = runtime.maxMemory() - (runtime.totalMemory() - runtime.freeMemory());
         return freeMem / (1024 * 1024);
     }
-
     public int getRecommendedThreadCount() {
         int cores = Runtime.getRuntime().availableProcessors();
         return Math.max(2, cores);
     }
-
-    
+    public boolean runPreflightChecks(SystemConfig config) {
+        
