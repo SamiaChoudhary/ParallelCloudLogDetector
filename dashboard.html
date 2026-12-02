@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cloud Log Anomaly & Brute-Force Detector — SOC Dashboard</title>
+    <style>
+        :root {
+            --bg-dark: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --accent-blue: #38bdf8;
+            --critical-red: #ef4444;
+            --high-orange: #f97316;
+            --medium-yellow: #eab308;
+            --safe-green: #22c55e;
+        }
+- { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        body { background-color: var(--bg-dark); color: var(--text-main); padding: 24px; }
+		header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #334155; padding-bottom: 16px; margin-bottom: 24px; }
+		header h1 { font-size: 1.5rem; color: var(--accent-blue); }
+		.badge { background: rgba(34, 197, 94, 0.15); color: var(--safe-green); padding: 6px 12px; border-radius: 20px; font-size: 0.85rem; font-weight: 600; }
+		.upload-bar { background: var(--card-bg); padding: 16px; border-radius: 10px; margin-bottom: 24px; display: flex; align-items: center; justify-content: space-between; border: 1px dashed #475569; }
+		input[type="file"] { color: var(--text-muted); }
+		.kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-bottom: 24px; }
+		.kpi-card { background: var(--card-bg); padding: 20px; border-radius: 10px; border-left: 4px solid var(--accent-blue); }
+		.kpi-card.critical { border-left-color: var(--critical-red); }
+		.kpi-card.critical { border-left-color: var(--critical-red); }
+		.kpi-card.warning { border-left-color: var(--high-orange); }
+		.kpi-card.speed { border-left-color: var(--safe-green); }
+		.kpi-title { font-size: 0.85rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px; }
+		.kpi-value { font-size: 1.8rem; font-weight: 700; margin-top: 8px; }
+		.table-container { background: var(--card-bg); border-radius: 10px; padding: 20px; overflow-x: auto; }
+		.table-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+		table { width: 100%; border-collapse: collapse; text-align: left; }
+		th, td { padding: 12px 14px; border-bottom: 1px solid #334155; font-size: 0.92rem; }
+		th { color: var(--text-muted); font-weight: 600; }
+		tr:hover { background-color: rgba(255, 255, 255, 0.03); }
+		.sev-CRITICAL { background: rgba(239, 68, 68, 0.2); color: #fca5a5; padding: 4px 10px; border-radius: 6px; font-weight: 600; }
+		.sev-HIGH { background: rgba(249, 115, 22, 0.2); color: #fdba74; padding: 4px 10px; border-radius: 6px; font-weight: 600; }
+		.sev-MEDIUM { background: rgba(234, 179, 8, 0.2); color: #fde047; padding: 4px 10px; border-radius: 6px; font-weight: 600; }
+		.sev-LOW { background: rgba(56, 189, 248, 0.2); color: #7dd3fc; padding: 4px 10px; border-radius: 6px; font-weight: 600; }
+		.search-box { background: #0f172a; border: 1px solid #334155; color: white; padding: 8px 12px; border-radius: 6px; width: 260px; }
+		.table-note { color: var(--text-muted); font-size: 0.85rem; margin-bottom: 10px; }
+	</style>
+</head>
+<body>
+		<header>
+						<div>
+														<h1>Parallel Cloud Log Anomaly & Brute-Force Detector</h1>
