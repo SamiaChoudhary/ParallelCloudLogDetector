@@ -23,4 +23,5 @@ public class CliArgumentParser {
                     break;
                 case "--no-dashboard":
                     config.setEnableConsoleDashboard(false);
-                    
+                    break;
+                
