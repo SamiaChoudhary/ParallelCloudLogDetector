@@ -19,3 +19,4 @@ public class HealthCheckRunner {}
             System.err.println("[HealthCheck] Input file missing: " + config.getInputFilePath());
             return false;
         }
+        if (getAvailableMemoryMb() < 64)
