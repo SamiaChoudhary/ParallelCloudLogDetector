@@ -8,4 +8,4 @@ public class ThresholdConstants {
     public static final int PORT_SCAN_ATTEMPTS_THRESHOLD = 25;
     public static final int PORT_SCAN_INTERVAL_MS = 500;
     public static final int GEO_ANOMALY_INTERVAL_MS = 100;
-}
+    public static final double AI_CONFIDENCE_THRESHOLD = 0.65;}
