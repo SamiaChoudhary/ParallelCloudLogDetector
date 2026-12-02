@@ -12,4 +12,4 @@ public class HealthCheckRunner {
     }
 
     public int getRecommendedThreadCount() {
-        int cores 
+        int cores =
