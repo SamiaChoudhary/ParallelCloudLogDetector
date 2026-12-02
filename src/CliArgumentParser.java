@@ -2,4 +2,5 @@ public class CliArgumentParser {
     public SystemConfig parseArgs(String[] args) {
         SystemConfig config = new SystemConfig();
         if (args == null) return config;
-        for (int i = 0; i < args.length; i++) 
+        for (int i = 0; i < args.length; i++) {
+           
