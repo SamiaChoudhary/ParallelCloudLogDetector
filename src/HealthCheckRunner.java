@@ -15,4 +15,4 @@ public class HealthCheckRunner {}
         return Math.max(2, cores);
     }
     public boolean runPreflightChecks(SystemConfig config) {
-        if (!isInputFileReadable(config.getInputFilePath()))
+        if (!isInputFileReadable(config.getInputFilePath())) {
