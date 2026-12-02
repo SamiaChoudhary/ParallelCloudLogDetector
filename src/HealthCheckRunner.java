@@ -25,3 +25,4 @@ public class HealthCheckRunner {}
         }
         return true;
     }
+}
