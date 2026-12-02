@@ -5,5 +5,5 @@ public class HealthCheckRunner {
         File file = new File(filePath);
         return file.exists() && file.isFile() && file.canRead();
     }
-    public long getAvailableMemoryMb() {
+    public long getAvailableMemoryMb() 
        
