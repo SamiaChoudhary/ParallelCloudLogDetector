@@ -44,3 +44,6 @@
 					const rowsHtml = [];
 					// Format from CsvAlertExporter: 1,"[CRITICAL] IP=192.168.1.104 | Rules=[BRUTE_FORCE_DETECTION]"
 					const pattern = /^(\d+),"?\[([A-Z]+)\]\s*IP=([^\|]+)\|\s*Rules=\[(.*?)\]"?$/;
+					for (let i = 1; i < lines.length; i++) {
+					const line = lines[i].trim();
+					if (!line) continue;
