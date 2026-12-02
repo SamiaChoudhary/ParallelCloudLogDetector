@@ -21,4 +21,5 @@ public class CliArgumentParser {
                 case "--autoblock":
                     config.setEnableAutoBlock(true);
                     break;
-               
+                case "--no-dashboard":
+                    
