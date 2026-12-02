@@ -20,3 +20,4 @@ public class HealthCheckRunner {}
             return false;
         }
         if (getAvailableMemoryMb() < 64) {
+            System.err.println("[HealthCheck]
