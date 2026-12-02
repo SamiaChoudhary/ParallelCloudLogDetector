@@ -14,4 +14,6 @@ public class CliArgumentParser {
                     break;
                 case "--threads":
                 case "-t":
-                    if (i + 1 < args.length)
+                    if (i + 1 < args.length) {
+                        config.setWorkerThreadCount(Integer.parseInt(args[++i]));
+                   
