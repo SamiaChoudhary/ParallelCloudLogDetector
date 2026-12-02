@@ -38,3 +38,5 @@
 				reader.onload = function(e) {
 					const lines = e.target.result.trim().split(/\r?\n/);
 					const tbody = document.getElementById('alertsBody');
+					let critical = 0;
+					let totalParsed = 0;
