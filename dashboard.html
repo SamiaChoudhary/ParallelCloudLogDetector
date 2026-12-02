@@ -47,3 +47,5 @@
 					for (let i = 1; i < lines.length; i++) {
 					const line = lines[i].trim();
 					if (!line) continue;
+					const match = line.match(pattern);
+					if (match) {
