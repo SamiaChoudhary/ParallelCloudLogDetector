@@ -56,3 +56,5 @@
 						const rules = match[4].trim();
 						ips.add(ip);
 						if (severity === 'CRITICAL') critical++;
+						// Render first 500 rows in DOM for fast browser performance
+						if (rowsHtml.length < 500) {
