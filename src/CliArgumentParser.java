@@ -10,4 +10,4 @@ public class CliArgumentParser {
                     break;
                 case "--output":
                 case "-o":
-                   
+                    if (i + 1 < args.length) 
