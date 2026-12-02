@@ -36,3 +36,5 @@
 				if (!file) return;
 				const reader = new FileReader();
 				reader.onload = function(e) {
+					const lines = e.target.result.trim().split(/\r?\n/);
+					const tbody = document.getElementById('alertsBody');
