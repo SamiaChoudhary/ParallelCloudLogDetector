@@ -4,4 +4,5 @@ public class CliArgumentParser {
         if (args == null) return config;
         for (int i = 0; i < args.length; i++) {
             switch (args[i]) {
-              
+                case "--input":
+                
