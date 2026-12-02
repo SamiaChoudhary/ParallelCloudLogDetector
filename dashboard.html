@@ -1,89 +1,184 @@
-<p class="table-note" id="tableStatus">Showing sample preview. Upload <strong>alerts_output.csv</strong> above to inspect live engine results.</p>
-<table id="alertsTable">
-	<thead>
-	<tr>
-		<th>Alert ID</th>
-		<th>Source IP</th>
-		<th>Triggered Rules</th>
-		<th>Severity</th>
-		</tr>
-		</thead>
-		<tbody id="alertsBody">
-			<tr>
-			<td>ALT-1</td>
-			<td>192.168.1.104</td>
-			<td>BRUTE_FORCE_DETECTION, CREDENTIAL_STUFFING</td>
-			<td><span class="sev-CRITICAL">CRITICAL</span></td>
-			</tr>
-			<tr>
-			<td>ALT-2</td>
-			<td>192.168.1.112</td>
-			<td>BRUTE_FORCE_DETECTION, PORT_SCAN_DETECTION</td>
-			<td><span class="sev-CRITICAL">CRITICAL</span></td>
-			</tr>
-			<tr>
-			<td>ALT-3</td>
-			<td>192.168.1.101</td>
-			<td>BRUTE_FORCE_DETECTION</td>
-			<td><span class="sev-HIGH">HIGH</span></td>
-			</tr>
-			</tbody>
-			</table>
-			</div>
-			<script>
-			document.getElementById('csvFileInput').addEventListener('change', function(event) {
-				const file = event.target.files[0];
-				if (!file) return;
-				const reader = new FileReader();
-				reader.onload = function(e) {
-					const lines = e.target.result.trim().split(/\r?\n/);
-					const tbody = document.getElementById('alertsBody');
-					let critical = 0;
-					let totalParsed = 0;
-					const ips = new Set();
-					const rowsHtml = [];
-					// Format from CsvAlertExporter: 1,"[CRITICAL] IP=192.168.1.104 | Rules=[BRUTE_FORCE_DETECTION]"
-					const pattern = /^(\d+),"?\[([A-Z]+)\]\s*IP=([^\|]+)\|\s*Rules=\[(.*?)\]"?$/;
-					for (let i = 1; i < lines.length; i++) {
-					const line = lines[i].trim();
-					if (!line) continue;
-					const match = line.match(pattern);
-					if (match) {
-						totalParsed++;
-						const id = 'ALT-' + match[1];
-						const severity = match[2].trim();
-						const ip = match[3].trim();
-						const rules = match[4].trim();
-						ips.add(ip);
-						if (severity === 'CRITICAL') critical++;
-						// Render first 500 rows in DOM for fast browser performance
-						if (rowsHtml.length < 500) {
-							rowsHtml.push(`<tr>
-							<td>${id}</td>
-							<td>${ip}</td>
-							<td>${rules}</td>
-							<td><span class="sev-${severity}">${severity}</span></td>
-							</tr>`);
-							}
-							}
-							}
-														tbody.innerHTML = rowsHtml.join('');
-														document.getElementById('totalAlerts').textContent = totalParsed.toLocaleString();
-														document.getElementById('criticalCount').textContent = critical.toLocaleString();
-																												document.getElementById('uniqueIps').textContent = ips.size.toLocaleString();
-																												document.getElementById('tableStatus').textContent =
-																												`Loaded ${totalParsed.toLocaleString()} total alerts from ${file.name} (displaying top ${rowsHtml.length} entries for smooth browsing).`;
-																												};
-																												reader.readAsText(file);
-																												});
-																												function filterTable() {
-																												const query = document.getElementById('searchInput').value.toLowerCase();
-																												const rows = document.querySelectorAll('#alertsBody tr');
-																												rows.forEach(row => {
-																												row.style.display = row.textContent.toLowerCase().includes(query) ? '' : 'none';
-																												});
-																												}</script>
-																											</body>
-																											</html>
-																											
-																												
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cloud Log Anomaly & Brute-Force Detector — SOC Dashboard</title>
+    <style>
+        :root {
+            --bg-dark: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --accent-blue: #38bdf8;
+            --critical-red: #ef4444;
+            --high-orange: #f97316;
+            --medium-yellow: #eab308;
+            --safe-green: #22c55e;
+        }
+- { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        body { background-color: var(--bg-dark); color: var(--text-main); padding: 24px; }
+        header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #334155; padding-bottom: 16px; margin-bottom: 24px; }
+        header h1 { font-size: 1.5rem; color: var(--accent-blue); }
+        .badge { background: rgba(34, 197, 94, 0.15); color: var(--safe-green); padding: 6px 12px; border-radius: 20px; font-size: 0.85rem; font-weight: 600; }
+        .upload-bar { background: var(--card-bg); padding: 16px; border-radius: 10px; margin-bottom: 24px; display: flex; align-items: center; justify-content: space-between; border: 1px dashed #475569; }
+        input[type="file"] { color: var(--text-muted); }
+        .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-bottom: 24px; }
+        .kpi-card { background: var(--card-bg); padding: 20px; border-radius: 10px; border-left: 4px solid var(--accent-blue); }
+        .kpi-card.critical { border-left-color: var(--critical-red); }
+        .kpi-card.warning { border-left-color: var(--high-orange); }
+        .kpi-card.speed { border-left-color: var(--safe-green); }
+        .kpi-title { font-size: 0.85rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px; }
+        .kpi-value { font-size: 1.8rem; font-weight: 700; margin-top: 8px; }
+        .table-container { background: var(--card-bg); border-radius: 10px; padding: 20px; overflow-x: auto; }
+        .table-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+        table { width: 100%; border-collapse: collapse; text-align: left; }
+        th, td { padding: 12px 14px; border-bottom: 1px solid #334155; font-size: 0.92rem; }
+        th { color: var(--text-muted); font-weight: 600; }
+        tr:hover { background-color: rgba(255, 255, 255, 0.03); }
+        .sev-CRITICAL { background: rgba(239, 68, 68, 0.2); color: #fca5a5; padding: 4px 10px; border-radius: 6px; font-weight: 600; }
+        .sev-HIGH { background: rgba(249, 115, 22, 0.2); color: #fdba74; padding: 4px 10px; border-radius: 6px; font-weight: 600; }
+        .sev-MEDIUM { background: rgba(234, 179, 8, 0.2); color: #fde047; padding: 4px 10px; border-radius: 6px; font-weight: 600; }
+        .sev-LOW { background: rgba(56, 189, 248, 0.2); color: #7dd3fc; padding: 4px 10px; border-radius: 6px; font-weight: 600; }
+        .search-box { background: #0f172a; border: 1px solid #334155; color: white; padding: 8px 12px; border-radius: 6px; width: 260px; }
+        .table-note { color: var(--text-muted); font-size: 0.85rem; margin-bottom: 10px; }
+    </style>
+</head>
+<body>
+    <header>
+        <div>
+            <h1>Parallel Cloud Log Anomaly & Brute-Force Detector</h1>
+            <p style="color: var(--text-muted); font-size: 0.9rem; margin-top: 4px;">Multi-Threaded Threat Intelligence & Real-Time Security Telemetry (8 Threads)</p>
+        </div>
+        <span class="badge">ENGINE STATUS: ACTIVE</span>
+    </header>
+
+    <div class="upload-bar">
+        <div>
+            <strong>Load Java Engine Output:</strong>
+            <span style="color: var(--text-muted); font-size: 0.9rem;">Select <code>alerts_output.csv</code> generated by MainApp.java</span>
+        </div>
+        <input type="file" id="csvFileInput" accept=".csv">
+    </div>
+
+    <div class="kpi-grid">
+        <div class="kpi-card">
+            <div class="kpi-title">Total Threats Detected</div>
+            <div class="kpi-value" id="totalAlerts">25,283</div>
+        </div>
+        <div class="kpi-card critical">
+            <div class="kpi-title">Critical Threats</div>
+            <div class="kpi-value" id="criticalCount">--</div>
+        </div>
+        <div class="kpi-card warning">
+            <div class="kpi-title">Unique Attacker IPs</div>
+            <div class="kpi-value" id="uniqueIps">--</div>
+        </div>
+        <div class="kpi-card speed">
+            <div class="kpi-title">8-Thread Throughput</div>
+            <div class="kpi-value" id="throughput">4.13M logs/s</div>
+        </div>
+    </div>
+
+    <div class="table-container">
+        <div class="table-header">
+            <h3>Detected Security Alerts</h3>
+            <input type="text" id="searchInput" class="search-box" placeholder="Filter by IP, Severity, or Rule..." onkeyup="filterTable()">
+        </div>
+        <p class="table-note" id="tableStatus">Showing sample preview. Upload <strong>alerts_output.csv</strong> above to inspect live engine results.</p>
+        <table id="alertsTable">
+            <thead>
+                <tr>
+                    <th>Alert ID</th>
+                    <th>Source IP</th>
+                    <th>Triggered Rules</th>
+                    <th>Severity</th>
+                </tr>
+            </thead>
+            <tbody id="alertsBody">
+                <tr>
+                    <td>ALT-1</td>
+                    <td>192.168.1.104</td>
+                    <td>BRUTE_FORCE_DETECTION, CREDENTIAL_STUFFING</td>
+                    <td><span class="sev-CRITICAL">CRITICAL</span></td>
+                </tr>
+                <tr>
+                    <td>ALT-2</td>
+                    <td>192.168.1.112</td>
+                    <td>BRUTE_FORCE_DETECTION, PORT_SCAN_DETECTION</td>
+                    <td><span class="sev-CRITICAL">CRITICAL</span></td>
+                </tr>
+                <tr>
+                    <td>ALT-3</td>
+                    <td>192.168.1.101</td>
+                    <td>BRUTE_FORCE_DETECTION</td>
+                    <td><span class="sev-HIGH">HIGH</span></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <script>
+        document.getElementById('csvFileInput').addEventListener('change', function(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const lines = e.target.result.trim().split(/\r?\n/);
+                const tbody = document.getElementById('alertsBody');
+                let critical = 0;
+                let totalParsed = 0;
+                const ips = new Set();
+                const rowsHtml = [];
+
+                // Format from CsvAlertExporter: 1,"[CRITICAL] IP=192.168.1.104 | Rules=[BRUTE_FORCE_DETECTION]"
+                const pattern = /^(\d+),"?\[([A-Z]+)\]\s*IP=([^\|]+)\|\s*Rules=\[(.*?)\]"?$/;
+
+                for (let i = 1; i < lines.length; i++) {
+                    const line = lines[i].trim();
+                    if (!line) continue;
+
+                    const match = line.match(pattern);
+                    if (match) {
+                        totalParsed++;
+                        const id = 'ALT-' + match[1];
+                        const severity = match[2].trim();
+                        const ip = match[3].trim();
+                        const rules = match[4].trim();
+
+                        ips.add(ip);
+                        if (severity === 'CRITICAL') critical++;
+
+                        // Render first 500 rows in DOM for fast browser performance
+                        if (rowsHtml.length < 500) {
+                            rowsHtml.push(`<tr>
+                                <td>${id}</td>
+                                <td>${ip}</td>
+                                <td>${rules}</td>
+                                <td><span class="sev-${severity}">${severity}</span></td>
+                            </tr>`);
+                        }
+                    }
+                }
+
+                tbody.innerHTML = rowsHtml.join('');
+                document.getElementById('totalAlerts').textContent = totalParsed.toLocaleString();
+                document.getElementById('criticalCount').textContent = critical.toLocaleString();
+                document.getElementById('uniqueIps').textContent = ips.size.toLocaleString();
+                document.getElementById('tableStatus').textContent =
+                    `Loaded ${totalParsed.toLocaleString()} total alerts from ${file.name} (displaying top ${rowsHtml.length} entries for smooth browsing).`;
+            };
+            reader.readAsText(file);
+        });
+
+        function filterTable() {
+            const query = document.getElementById('searchInput').value.toLowerCase();
+            const rows = document.querySelectorAll('#alertsBody tr');
+            rows.forEach(row => {
+                row.style.display = row.textContent.toLowerCase().includes(query) ? '' : 'none';
+            });
+        }
+    </script>
+</body>
+</html>
