@@ -9,4 +9,5 @@ public class CliArgumentParser {
                     if (i + 1 < args.length) config.setInputFilePath(args[++i]);
                     break;
                 case "--output":
-                
+                case "-o":
+                   
