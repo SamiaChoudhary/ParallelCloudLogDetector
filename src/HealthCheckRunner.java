@@ -10,3 +10,6 @@ public class HealthCheckRunner {
         long freeMem = runtime.maxMemory() - (runtime.totalMemory() - runtime.freeMemory());
         return freeMem / (1024 * 1024);
     }
+
+    public int getRecommendedThreadCount() {
+        
