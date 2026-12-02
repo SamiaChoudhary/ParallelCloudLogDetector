@@ -71,3 +71,5 @@
 														document.getElementById('totalAlerts').textContent = totalParsed.toLocaleString();
 														document.getElementById('criticalCount').textContent = critical.toLocaleString();
 																												document.getElementById('uniqueIps').textContent = ips.size.toLocaleString();
+																												document.getElementById('tableStatus').textContent =
+																												`Loaded ${totalParsed.toLocaleString()} total alerts from ${file.name} (displaying top ${rowsHtml.length} entries for smooth browsing).`;
