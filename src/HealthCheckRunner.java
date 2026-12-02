@@ -7,4 +7,4 @@ public class HealthCheckRunner {
     }
     public long getAvailableMemoryMb() {
         Runtime runtime = Runtime.getRuntime();
-        long freeMem 
+        long freeMem = runtime.maxMemory() 
