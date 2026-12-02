@@ -14,4 +14,4 @@ public class CliArgumentParser {
                     break;
                 case "--threads":
                 case "-t":
-                   
+                    if (i + 1 < args.length)
