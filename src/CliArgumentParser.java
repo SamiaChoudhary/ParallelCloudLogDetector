@@ -20,4 +20,5 @@ public class CliArgumentParser {
                     break;
                 case "--autoblock":
                     config.setEnableAutoBlock(true);
-                   
+                    break;
+               
