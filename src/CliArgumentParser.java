@@ -25,4 +25,5 @@ public class CliArgumentParser {
                     config.setEnableConsoleDashboard(false);
                     break;
                 default:
-                    
+                    break;
+           
