@@ -11,5 +11,5 @@ public class HealthCheckRunner {
         return freeMem / (1024 * 1024);
     }
 
-    public int getRecommendedThreadCount() 
-        
+    public int getRecommendedThreadCount() {
+        int cores 
