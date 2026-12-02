@@ -1,5 +1,5 @@
 import java.io.File;
-public class HealthCheckRunner {
+public class HealthCheckRunner {}
     public boolean isInputFileReadable(String filePath) {
         if (filePath == null) return false;
         File file = new File(filePath);
@@ -12,4 +12,4 @@ public class HealthCheckRunner {
     }
 
     public int getRecommendedThreadCount() {
-        int cores =
+        int cores = Runtime.getRuntime()
