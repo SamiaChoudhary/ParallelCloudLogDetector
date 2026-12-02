@@ -16,3 +16,5 @@ public class HealthCheckRunner {}
     }
     public boolean runPreflightChecks(SystemConfig config) {
         if (!isInputFileReadable(config.getInputFilePath())) {
+            System.err.println
+}
