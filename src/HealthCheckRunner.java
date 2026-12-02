@@ -7,4 +7,10 @@ public class HealthCheckRunner {
         return file.exists() && file.isFile() && file.canRead();
     }
 
-   
+    public long getAvailableMemoryMb() {
+        Runtime runtime = Runtime.getRuntime();
+        long freeMem = runtime.maxMemory() - (runtime.totalMemory() - runtime.freeMemory());
+        return freeMem / (1024 * 1024);
+    }
+
+    
