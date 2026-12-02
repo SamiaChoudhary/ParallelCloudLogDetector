@@ -1,2 +1,2 @@
-public class CliArgumentParser 
+public class CliArgumentParser {
     
