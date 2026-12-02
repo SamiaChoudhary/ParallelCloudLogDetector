@@ -4,4 +4,5 @@ public class ThresholdConstants {
     public static final int BRUTE_FORCE_ATTEMPTS_THRESHOLD = 10;
     public static final int BRUTE_FORCE_INTERVAL_MS = 2000;
     public static final int CREDENTIAL_STUFFING_ATTEMPTS_THRESHOLD = 15;
-    
+    public static final int CREDENTIAL_STUFFING_INTERVAL_MS = 1000;
+   
