@@ -10,5 +10,6 @@ public class CliArgumentParser {
                     break;
                 case "--output":
                 case "-o":
-                    if (i + 1 < args.length) config.setAlertOutputPath(args[++i])
-                    
+                    if (i + 1 < args.length) config.setAlertOutputPath(args[++i]);
+                    break;
+               
