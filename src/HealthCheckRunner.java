@@ -13,4 +13,5 @@ public class HealthCheckRunner {}
 
     public int getRecommendedThreadCount() {
         int cores = Runtime.getRuntime().availableProcessors();
-        return 
+        return Math.max(2, cores);
+    
