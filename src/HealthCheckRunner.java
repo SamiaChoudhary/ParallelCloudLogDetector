@@ -17,4 +17,5 @@ public class HealthCheckRunner {}
     public boolean runPreflightChecks(SystemConfig config) {
         if (!isInputFileReadable(config.getInputFilePath())) {
             System.err.println("[HealthCheck] Input file missing: " + config.getInputFilePath());
-            
+            return false;
+        
