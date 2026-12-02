@@ -23,4 +23,7 @@ public class HealthCheckRunner {
             System.err.println("[HealthCheck] Input file missing: " + config.getInputFilePath());
             return false;
         }
-        
+        if (getAvailableMemoryMb() < 64) {
+            System.err.println("[HealthCheck] Insufficient JVM heap memory.");
+            return false;
+       
