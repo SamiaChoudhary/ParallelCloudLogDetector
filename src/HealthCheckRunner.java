@@ -1,6 +1,6 @@
 import java.io.File;
-public class HealthCheckRunner {
-    public boolean isInputFileReadable(String filePath) 
+public class HealthCheckRunner 
+    public boolean isInputFileReadable(String filePath) {
         if (filePath == null) return false;
         File file = new File(filePath);
         
