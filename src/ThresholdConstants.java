@@ -1,4 +1,5 @@
 public class ThresholdConstants {
     public static final int MIN_VALID_FAILED_ATTEMPTS = 0;
     public static final int MAX_ALLOWED_INTERVAL_MS = 86400000;
+    public static final int BRUTE_FORCE_ATTEMPTS_THRESHOLD = 10;
     
