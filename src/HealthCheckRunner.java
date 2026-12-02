@@ -13,4 +13,9 @@ public class HealthCheckRunner {
         return freeMem / (1024 * 1024);
     }
 
-    
+    public int getRecommendedThreadCount() {
+        int cores = Runtime.getRuntime().availableProcessors();
+        return Math.max(2, cores);
+    }
+
+   
