@@ -1,0 +1,9 @@
+{
+  "totalAlerts": 25283,
+  "benchmarks": [
+    {"threads": 1, "timeMs": 1201, "throughput": 416319.73},
+    {"threads": 2, "timeMs": 290, "throughput": 1724137.93},
+    {"threads": 4, "timeMs": 190, "throughput": 2631578.95},
+    {"threads": 8, "timeMs": 121, "throughput": 4132231.40}
+  ]
+}
