@@ -4,4 +4,4 @@ public class HealthCheckRunner {
         if (filePath == null) return false;
         File file = new File(filePath);
         return file.exists() && file.isFile() && file.canRead();
-    
+    }
