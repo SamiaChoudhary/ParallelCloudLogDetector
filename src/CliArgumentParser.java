@@ -7,4 +7,5 @@ public class CliArgumentParser {
                 case "--input":
                 case "-i":
                     if (i + 1 < args.length) config.setInputFilePath(args[++i]);
-                   
+                    break;
+                
