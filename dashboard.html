@@ -49,3 +49,6 @@
 					if (!line) continue;
 					const match = line.match(pattern);
 					if (match) {
+						totalParsed++;
+						const id = 'ALT-' + match[1];
+						const severity = match[2].trim();
