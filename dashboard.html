@@ -58,3 +58,9 @@
 						if (severity === 'CRITICAL') critical++;
 						// Render first 500 rows in DOM for fast browser performance
 						if (rowsHtml.length < 500) {
+							rowsHtml.push(`<tr>
+							<td>${id}</td>
+							<td>${ip}</td>
+							<td>${rules}</td>
+							<td><span class="sev-${severity}">${severity}</span></td>
+							</tr>`);
