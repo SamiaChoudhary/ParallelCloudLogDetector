@@ -1,4 +1,4 @@
-\<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -78,4 +78,42 @@ tr:hover { background-color: rgba(255, 255, 255, 0.03); }
 <div class="kpi-title">8-Thread Throughput</div>
 <div class="kpi-value" id="throughput">4.13M logs/s</div>
 </div>
+</div>
+
+<div class="table-container">
+<div class="table-header">
+<h3>Detected Security Alerts</h3>
+<input type="text" id="searchInput" class="search-box" placeholder="Filter by IP, Severity, or Rule..." onkeyup="filterTable()">
+</div>
+<p class="table-note" id="tableStatus">Showing sample preview. Upload <strong>alerts_output.csv</strong> above to inspect live engine results.</p>
+<table id="alertsTable">
+<thead>
+<tr>
+<th>Alert ID</th>
+<th>Source IP</th>
+<th>Triggered Rules</th>
+<th>Severity</th>
+</tr>
+</thead>
+<tbody id="alertsBody">
+<tr>
+<td>ALT-1</td>
+<td>192.168.1.104</td>
+<td>BRUTE_FORCE_DETECTION, CREDENTIAL_STUFFING</td>
+<td><span class="sev-CRITICAL">CRITICAL</span></td>
+</tr>
+<tr>
+<td>ALT-2</td>
+<td>192.168.1.112</td>
+<td>BRUTE_FORCE_DETECTION, PORT_SCAN_DETECTION</td>
+<td><span class="sev-CRITICAL">CRITICAL</span></td>
+</tr>
+<tr>
+<td>ALT-3</td>
+<td>192.168.1.101</td>
+<td>BRUTE_FORCE_DETECTION</td>
+<td><span class="sev-HIGH">HIGH</span></td>
+</tr>
+</tbody>
+</table>
 </div>
