@@ -1,2 +1,2 @@
 public class CliArgumentParser {
-    public SystemConfig parseArgs(
+    public SystemConfig parseArgs(String[] args) 
