@@ -6,4 +6,4 @@ public class CliArgumentParser {
             switch (args[i]) {
                 case "--input":
                 case "-i":
-                    
+                    if (i + 1 < args.length)
